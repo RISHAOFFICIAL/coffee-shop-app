@@ -33,8 +33,9 @@ struct ShopFilterCriteria: Equatable {
 
 enum ShopFilter {
     /// Applies search, Open Now, Independent Only, and neighborhood to one
-    /// array, then sorts by distance when a location is known, otherwise by
-    /// neighborhood and name (Flow B step 3).
+    /// array, then sorts local first: independent shops before chains, then
+    /// by distance when a location is known, otherwise by neighborhood and
+    /// name (Flow B step 3). Chains stay visible, just after the locals.
     static func apply(
         _ shops: [Shop],
         criteria: ShopFilterCriteria,
@@ -63,11 +64,17 @@ enum ShopFilter {
         }
         if let userLocation {
             return filtered.sorted { left, right in
-                (left.distance(from: userLocation) ?? .greatestFiniteMagnitude)
+                if left.kind != right.kind {
+                    return left.kind == .independent
+                }
+                return (left.distance(from: userLocation) ?? .greatestFiniteMagnitude)
                     < (right.distance(from: userLocation) ?? .greatestFiniteMagnitude)
             }
         }
         return filtered.sorted {
+            if $0.kind != $1.kind {
+                return $0.kind == .independent
+            }
             if $0.neighborhood != $1.neighborhood {
                 return $0.neighborhood < $1.neighborhood
             }

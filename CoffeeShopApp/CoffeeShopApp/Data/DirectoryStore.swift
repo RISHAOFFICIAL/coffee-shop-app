@@ -32,20 +32,19 @@ final class DirectoryStore: ObservableObject {
     private let context: ModelContext
     private let client: SupabaseDirectoryClient
     private let lastUpdatedKey = "CoffeeShopApp.DirectoryLastUpdated"
+    private let bundledBatchKey = "CoffeeShopApp.BundledBatchSeeded"
 
     init(context: ModelContext, client: SupabaseDirectoryClient = SupabaseDirectoryClient()) {
         self.context = context
         self.client = client
     }
 
-    /// Seeds the cache from the bundled verified batch when it is empty,
-    /// then attempts a network refresh when Supabase is configured.
+    /// Seeds the cache from the bundled verified batch when it is empty or
+    /// when the bundled batch is newer than the one already seeded, then
+    /// attempts a network refresh when Supabase is configured.
     func load() async {
         state = .loading
-        let cachedCount = (try? context.fetchCount(FetchDescriptor<Shop>())) ?? 0
-        if cachedCount == 0 {
-            await seedFromBundle()
-        }
+        await seedFromBundleIfNeeded()
         await refresh()
     }
 
@@ -56,7 +55,11 @@ final class DirectoryStore: ObservableObject {
 
     // MARK: - Bundled batch
 
-    private func seedFromBundle() async {
+    /// Upserts the bundled batch when the cache is empty or the bundled
+    /// batch number is newer than the last one seeded, so an app update can
+    /// grow the directory without a reinstall. Rows match by the stable
+    /// shop UUID; nothing is deleted, so existing visits keep their shop.
+    private func seedFromBundleIfNeeded() async {
         guard let url = Bundle.main.url(forResource: "detroit-shops-batch-1", withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let batch = try? JSONDecoder().decode(ShopBatchFile.self, from: data) else {
@@ -64,41 +67,48 @@ final class DirectoryStore: ObservableObject {
             // Debug only fallback so the UI stays testable without data.
             // Sample shops are labeled in the UI and compiled out of
             // release builds; see SampleData.swift.
-            for shop in SampleData.makeShops() {
-                context.insert(shop)
+            let cachedCount = (try? context.fetchCount(FetchDescriptor<Shop>())) ?? 0
+            if cachedCount == 0 {
+                for shop in SampleData.makeShops() {
+                    context.insert(shop)
+                }
+                try? context.save()
             }
-            try? context.save()
             #endif
             return
         }
         bundledBatchDate = ShopDTO.dateFormatter.date(from: batch.generated)
+        let cachedCount = (try? context.fetchCount(FetchDescriptor<Shop>())) ?? 0
+        let seededBatch = UserDefaults.standard.integer(forKey: bundledBatchKey)
+        guard cachedCount == 0 || batch.batch > seededBatch else { return }
         var skipped = 0
-        for dto in batch.shops {
-            guard let shop = dto.toShop() else {
-                skipped += 1
-                continue
-            }
-            context.insert(shop)
+        for dto in batch.shops where dto.toShop() == nil {
+            skipped += 1
         }
-        try? context.save()
+        upsert(batch.shops)
         if skipped > 0 {
             print("Directory seed skipped \(skipped) unusable rows.")
         }
+        UserDefaults.standard.set(batch.batch, forKey: bundledBatchKey)
         UserDefaults.standard.set(Date(), forKey: lastUpdatedKey)
     }
 
     // MARK: - Network refresh
 
     private func refresh() async {
-        let cachedCount = (try? context.fetchCount(FetchDescriptor<Shop>())) ?? 0
+        let allCached = (try? context.fetch(FetchDescriptor<Shop>())) ?? []
+        let cachedCount = allCached.count
+        let publishedCount = allCached.filter { $0.isPublished }.count
         let lastUpdated = UserDefaults.standard.object(forKey: lastUpdatedKey) as? Date ?? Date()
         guard SupabaseConfiguration.isConfigured else {
             // No Supabase project yet (Sprint 0 account holder step). The
-            // bundled verified batch is the directory until then.
+            // bundled verified batch is the directory until then. The count
+            // shown is published shops only; unpublished candidates in the
+            // batch are not part of the public directory.
             if cachedCount == 0 {
                 state = .empty
             } else {
-                state = .loaded(shopCount: cachedCount, lastUpdated: lastUpdated)
+                state = .loaded(shopCount: publishedCount, lastUpdated: lastUpdated)
             }
             return
         }
@@ -112,7 +122,7 @@ final class DirectoryStore: ObservableObject {
             state = .loaded(shopCount: count, lastUpdated: Date())
         } catch {
             if cachedCount > 0 {
-                state = .offlineCached(shopCount: cachedCount, lastUpdated: lastUpdated)
+                state = .offlineCached(shopCount: publishedCount, lastUpdated: lastUpdated)
             } else {
                 state = .error(message: "The directory could not load. Check your connection and try again.")
             }

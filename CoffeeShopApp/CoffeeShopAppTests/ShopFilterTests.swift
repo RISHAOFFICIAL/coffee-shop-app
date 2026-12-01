@@ -103,6 +103,15 @@ struct ShopFilterTests {
         #expect(results.contains { $0.name == "Corktown Chain" } == false)
     }
 
+    @Test func localFirstSortPutsIndependentsBeforeChains() {
+        // Local first is the default order: independents lead, chains follow,
+        // and nothing is hidden.
+        let results = ShopFilter.apply(Self.fixtures, criteria: ShopFilterCriteria())
+        #expect(results.count == 3)
+        #expect(results.last?.name == "Corktown Chain")
+        #expect(results.first?.kind == .independent)
+    }
+
     @Test func neighborhoodFilter() {
         let results = ShopFilter.apply(Self.fixtures, criteria: ShopFilterCriteria(neighborhood: "Corktown"))
         #expect(results.count == 1)

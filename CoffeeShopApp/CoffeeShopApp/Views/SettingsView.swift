@@ -375,7 +375,7 @@ struct SettingsView: View {
             Text("Cupmarks, version 1.0")
                 .font(.coffeeBody)
                 .foregroundStyle(.appText)
-            Text("Working title. The final app name is still to be decided.")
+            Text("Coffee shop data includes OpenStreetMap contributors, available under the Open Database License (ODbL).")
                 .font(.coffeeSecondary)
                 .foregroundStyle(.appTextSecondary)
             #if DEBUG

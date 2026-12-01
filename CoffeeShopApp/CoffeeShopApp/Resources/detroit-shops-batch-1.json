@@ -1,465 +1,3662 @@
 {
-    "batch": 1,
-    "generated": "2026-11-18",
-    "notes": "Verified Detroit coffee shops, batch 1. Every shop was checked against at least two live sources on Nov 18, 2026 (shop website or place listing plus an independent directory). Hours conflicts are recorded in 06-build/directory-collection.md. No photos: no photo rights have been cleared for any shop yet. Coordinates were verified by geocoding each street address and cross checked against the place listings. Kind rule: chain means the brand operates more than one cafe location; independent means a single location. That rule is Risha's to change; see the collection doc.",
-    "shops": [
-        {
-            "address": "1948 Division St, Detroit, MI 48207",
-            "hours": {
-                "fri": {
-                    "close": "17:00",
-                    "open": "07:00"
-                },
-                "mon": {
-                    "close": "17:00",
-                    "open": "07:00"
-                },
-                "sat": {
-                    "close": "16:00",
-                    "open": "07:00"
-                },
-                "sun": {
-                    "close": "16:00",
-                    "open": "08:00"
-                },
-                "thu": {
-                    "close": "17:00",
-                    "open": "07:00"
-                },
-                "tue": {
-                    "close": "17:00",
-                    "open": "07:00"
-                },
-                "wed": {
-                    "close": "17:00",
-                    "open": "07:00"
-                }
-            },
-            "id": "3570afb5-26f7-4de3-a289-f92e9ed7f80a",
-            "is_published": true,
-            "kind": "independent",
-            "last_verified_date": "2026-11-18",
-            "latitude": 42.3488,
-            "longitude": -83.03606,
-            "name": "Anthology Coffee",
-            "neighborhood": "Eastern Market",
-            "photo_rights": null,
-            "photo_url": null,
-            "source": "anthologycoffee.com listing, Corner, Giftly, vereda.guide",
-            "tags": [
-                "roaster"
-            ]
-        },
-        {
-            "address": "1413 Farmer St, Detroit, MI 48226",
-            "hours": {
-                "fri": {
-                    "close": "16:00",
-                    "open": "08:00"
-                },
-                "mon": {
-                    "close": "16:00",
-                    "open": "08:00"
-                },
-                "sat": {
-                    "close": "18:00",
-                    "open": "08:00"
-                },
-                "sun": {
-                    "close": "16:00",
-                    "open": "08:00"
-                },
-                "thu": {
-                    "close": "16:00",
-                    "open": "08:00"
-                },
-                "tue": {
-                    "close": "16:00",
-                    "open": "08:00"
-                },
-                "wed": {
-                    "close": "16:00",
-                    "open": "08:00"
-                }
-            },
-            "id": "a582270f-c6b7-4137-8eb1-b1b2aaf922d8",
-            "is_published": true,
-            "kind": "chain",
-            "last_verified_date": "2026-11-18",
-            "latitude": 42.33464,
-            "longitude": -83.04805,
-            "name": "Madcap Coffee",
-            "neighborhood": "Downtown",
-            "photo_rights": null,
-            "photo_url": null,
-            "source": "madcapcoffee.com listing, worldcoffeemap.com (verified Oct 13, 2026), Wanderlog, Roadtrippers",
-            "tags": [
-                "roaster"
-            ]
-        },
-        {
-            "address": "1220 Griswold St, Detroit, MI 48226",
-            "hours": {
-                "fri": {
-                    "close": "21:00",
-                    "open": "07:00"
-                },
-                "mon": {
-                    "close": "21:00",
-                    "open": "07:00"
-                },
-                "sat": {
-                    "close": "21:00",
-                    "open": "07:00"
-                },
-                "sun": {
-                    "close": "20:00",
-                    "open": "09:00"
-                },
-                "thu": {
-                    "close": "21:00",
-                    "open": "07:00"
-                },
-                "tue": {
-                    "close": "21:00",
-                    "open": "07:00"
-                },
-                "wed": {
-                    "close": "21:00",
-                    "open": "07:00"
-                }
-            },
-            "id": "6825c1ef-78f9-42ce-a45b-d7d15611a59a",
-            "is_published": true,
-            "kind": "chain",
-            "last_verified_date": "2026-11-18",
-            "latitude": 42.33301,
-            "longitude": -83.04901,
-            "name": "Dessert Oasis Coffee Roasters",
-            "neighborhood": "Downtown",
-            "photo_rights": null,
-            "photo_url": null,
-            "source": "Shop website docr.coffee (Detroit cafe page), Wanderlog, Roadtrippers",
-            "tags": [
-                "roaster"
-            ]
-        },
-        {
-            "address": "9321 Rosa Parks Blvd, Detroit, MI 48206",
-            "hours": {
-                "fri": {
-                    "close": "21:00",
-                    "open": "08:00"
-                },
-                "mon": null,
-                "sat": {
-                    "close": "21:00",
-                    "open": "09:00"
-                },
-                "sun": {
-                    "close": "18:00",
-                    "open": "09:00"
-                },
-                "thu": {
-                    "close": "21:00",
-                    "open": "08:00"
-                },
-                "tue": {
-                    "close": "21:00",
-                    "open": "08:00"
-                },
-                "wed": {
-                    "close": "21:00",
-                    "open": "08:00"
-                }
-            },
-            "id": "59237d90-a458-4d9f-9083-4285e7efaf42",
-            "is_published": true,
-            "kind": "independent",
-            "last_verified_date": "2026-11-18",
-            "latitude": 42.37752,
-            "longitude": -83.10053,
-            "name": "The Congregation",
-            "neighborhood": "Boston Edison",
-            "photo_rights": null,
-            "photo_url": null,
-            "source": "thecongregationdetroit.com listing, TripAdvisor, Wanderlog, restaurantji (updated Nov 12, 2026)",
-            "tags": []
-        },
-        {
-            "address": "660 Woodward Ave, Detroit, MI 48226",
-            "hours": {
-                "fri": {
-                    "close": "17:30",
-                    "open": "07:00"
-                },
-                "mon": {
-                    "close": "17:30",
-                    "open": "07:00"
-                },
-                "sat": {
-                    "close": "19:00",
-                    "open": "09:00"
-                },
-                "sun": {
-                    "close": "17:00",
-                    "open": "09:00"
-                },
-                "thu": {
-                    "close": "17:30",
-                    "open": "07:00"
-                },
-                "tue": {
-                    "close": "17:30",
-                    "open": "07:00"
-                },
-                "wed": {
-                    "close": "17:30",
-                    "open": "07:00"
-                }
-            },
-            "id": "9b919280-35e1-4721-90b2-9533b5feded8",
-            "is_published": true,
-            "kind": "chain",
-            "last_verified_date": "2026-11-18",
-            "latitude": 42.33124,
-            "longitude": -83.04566,
-            "name": "Roasting Plant Detroit",
-            "neighborhood": "Downtown",
-            "photo_rights": null,
-            "photo_url": null,
-            "source": "Shop website roastingplant.com/locations, Wanderlog, TripAdvisor, Roadtrippers",
-            "tags": [
-                "roaster"
-            ]
-        },
-        {
-            "address": "2124 Michigan Ave, Detroit, MI 48216",
-            "hours": {
-                "fri": {
-                    "close": "18:00",
-                    "open": "07:00"
-                },
-                "mon": {
-                    "close": "17:00",
-                    "open": "07:00"
-                },
-                "sat": {
-                    "close": "18:00",
-                    "open": "08:00"
-                },
-                "sun": {
-                    "close": "16:00",
-                    "open": "08:00"
-                },
-                "thu": {
-                    "close": "17:00",
-                    "open": "07:00"
-                },
-                "tue": {
-                    "close": "17:00",
-                    "open": "07:00"
-                },
-                "wed": {
-                    "close": "17:00",
-                    "open": "07:00"
-                }
-            },
-            "id": "3f445f00-5757-4375-aad2-684550103fdf",
-            "is_published": true,
-            "kind": "independent",
-            "last_verified_date": "2026-11-18",
-            "latitude": 42.33165,
-            "longitude": -83.0756,
-            "name": "Alba",
-            "neighborhood": "Corktown",
-            "photo_rights": null,
-            "photo_url": null,
-            "source": "alba-coffee.com listing, Wanderlog, Shooki review (June 2026), restaurantji",
-            "tags": []
-        },
-        {
-            "address": "1236 Michigan Ave, Detroit, MI 48226",
-            "hours": {
-                "fri": {
-                    "close": "15:00",
-                    "open": "07:00"
-                },
-                "mon": {
-                    "close": "15:00",
-                    "open": "07:00"
-                },
-                "sat": {
-                    "close": "15:00",
-                    "open": "07:00"
-                },
-                "sun": {
-                    "close": "15:00",
-                    "open": "07:00"
-                },
-                "thu": {
-                    "close": "15:00",
-                    "open": "07:00"
-                },
-                "tue": {
-                    "close": "15:00",
-                    "open": "07:00"
-                },
-                "wed": {
-                    "close": "15:00",
-                    "open": "07:00"
-                }
-            },
-            "id": "5645eb38-9b36-4f5d-ad99-abfe1b013a23",
-            "is_published": true,
-            "kind": "chain",
-            "last_verified_date": "2026-11-18",
-            "latitude": 42.33177,
-            "longitude": -83.0629,
-            "name": "James Oliver Coffee",
-            "neighborhood": "Corktown",
-            "photo_rights": null,
-            "photo_url": null,
-            "source": "Shop website jamesolivercoffee.com/cafe, Wanderlog, Shooki review (May 2026), restaurantji",
-            "tags": [
-                "roaster"
-            ]
-        },
-        {
-            "address": "14447 E Jefferson Ave, Detroit, MI 48215",
-            "hours": {
-                "fri": {
-                    "close": "14:00",
-                    "open": "07:00"
-                },
-                "mon": {
-                    "close": "14:00",
-                    "open": "07:00"
-                },
-                "sat": {
-                    "close": "15:00",
-                    "open": "08:00"
-                },
-                "sun": {
-                    "close": "15:00",
-                    "open": "08:00"
-                },
-                "thu": {
-                    "close": "14:00",
-                    "open": "07:00"
-                },
-                "tue": {
-                    "close": "14:00",
-                    "open": "07:00"
-                },
-                "wed": {
-                    "close": "14:00",
-                    "open": "07:00"
-                }
-            },
-            "id": "d923308c-1d32-4906-aa64-ce8570ca4635",
-            "is_published": true,
-            "kind": "chain",
-            "last_verified_date": "2026-11-18",
-            "latitude": 42.37358,
-            "longitude": -82.94344,
-            "name": "Yellow Light Coffee and Donuts",
-            "neighborhood": "Jefferson-Chalmers",
-            "photo_rights": null,
-            "photo_url": null,
-            "source": "yellowlightdetroit.com listing, Wanderlog, ezCater, restaurantji",
-            "tags": [
-                "roaster"
-            ]
-        },
-        {
-            "address": "445 W Forest Ave, Detroit, MI 48201",
-            "hours": {
-                "fri": {
-                    "close": "23:00",
-                    "open": "08:00"
-                },
-                "mon": {
-                    "close": "17:00",
-                    "open": "08:00"
-                },
-                "sat": {
-                    "close": "23:00",
-                    "open": "08:00"
-                },
-                "sun": {
-                    "close": "23:00",
-                    "open": "08:00"
-                },
-                "thu": {
-                    "close": "23:00",
-                    "open": "08:00"
-                },
-                "tue": {
-                    "close": "17:00",
-                    "open": "08:00"
-                },
-                "wed": {
-                    "close": "23:00",
-                    "open": "08:00"
-                }
-            },
-            "id": "fc13c154-4b35-4255-b657-e1d976c1acd6",
-            "is_published": true,
-            "kind": "independent",
-            "last_verified_date": "2026-11-18",
-            "latitude": 42.35325,
-            "longitude": -83.06616,
-            "name": "Cafe Sous Terre",
-            "neighborhood": "Midtown",
-            "photo_rights": null,
-            "photo_url": null,
-            "source": "Shop website cafesousterre.com/faq, Wanderlog, restaurantji",
-            "tags": []
-        },
-        {
-            "address": "2517 Russell St, Detroit, MI 48207",
-            "hours": {
-                "fri": {
-                    "close": "15:00",
-                    "open": "08:00"
-                },
-                "mon": {
-                    "close": "15:00",
-                    "open": "08:00"
-                },
-                "sat": {
-                    "close": "15:00",
-                    "open": "08:00"
-                },
-                "sun": null,
-                "thu": {
-                    "close": "15:00",
-                    "open": "08:00"
-                },
-                "tue": {
-                    "close": "15:00",
-                    "open": "08:00"
-                },
-                "wed": {
-                    "close": "15:00",
-                    "open": "08:00"
-                }
-            },
-            "id": "3d1c6c89-5376-4334-9ad1-19684f58d2a2",
-            "is_published": true,
-            "kind": "independent",
-            "last_verified_date": "2026-11-18",
-            "latitude": 42.34616,
-            "longitude": -83.04047,
-            "name": "Germack Roasting Co.",
-            "neighborhood": "Eastern Market",
-            "photo_rights": null,
-            "photo_url": null,
-            "source": "restaurantji (updated Nov 13, 2026), Eastern Market Instagram (Sept 2026)",
-            "tags": [
-                "roaster"
-            ]
-        }
-    ]
+ "batch": 2,
+ "generated": "2026-12-01",
+ "notes": "Batch 2, Dec 1, 2026: the original 10 verified Detroit shops (batch 1, unchanged) merged with Ashton's Detroit coffee seed package. Seed places verified against live listings are published; all other seed candidates are kept unpublished until checked. OpenStreetMap data: (c) OpenStreetMap contributors, ODbL.",
+ "shops": [
+  {
+   "address": "1948 Division St, Detroit, MI 48207",
+   "hours": {
+    "fri": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "16:00",
+     "open": "07:00"
+    },
+    "sun": {
+     "close": "16:00",
+     "open": "08:00"
+    },
+    "thu": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "17:00",
+     "open": "07:00"
+    }
+   },
+   "id": "3570afb5-26f7-4de3-a289-f92e9ed7f80a",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-11-18",
+   "latitude": 42.3488,
+   "longitude": -83.03606,
+   "name": "Anthology Coffee",
+   "neighborhood": "Eastern Market",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "anthologycoffee.com listing, Corner, Giftly, vereda.guide",
+   "tags": [
+    "roaster"
+   ]
+  },
+  {
+   "address": "1413 Farmer St, Detroit, MI 48226",
+   "hours": {
+    "fri": {
+     "close": "16:00",
+     "open": "08:00"
+    },
+    "mon": {
+     "close": "16:00",
+     "open": "08:00"
+    },
+    "sat": {
+     "close": "18:00",
+     "open": "08:00"
+    },
+    "sun": {
+     "close": "16:00",
+     "open": "08:00"
+    },
+    "thu": {
+     "close": "16:00",
+     "open": "08:00"
+    },
+    "tue": {
+     "close": "16:00",
+     "open": "08:00"
+    },
+    "wed": {
+     "close": "16:00",
+     "open": "08:00"
+    }
+   },
+   "id": "a582270f-c6b7-4137-8eb1-b1b2aaf922d8",
+   "is_published": true,
+   "kind": "chain",
+   "last_verified_date": "2026-11-18",
+   "latitude": 42.33464,
+   "longitude": -83.04805,
+   "name": "Madcap Coffee",
+   "neighborhood": "Downtown",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "madcapcoffee.com listing, worldcoffeemap.com (verified Oct 13, 2026), Wanderlog, Roadtrippers",
+   "tags": [
+    "roaster"
+   ]
+  },
+  {
+   "address": "1220 Griswold St, Detroit, MI 48226",
+   "hours": {
+    "fri": {
+     "close": "21:00",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "21:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "21:00",
+     "open": "07:00"
+    },
+    "sun": {
+     "close": "20:00",
+     "open": "09:00"
+    },
+    "thu": {
+     "close": "21:00",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "21:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "21:00",
+     "open": "07:00"
+    }
+   },
+   "id": "6825c1ef-78f9-42ce-a45b-d7d15611a59a",
+   "is_published": true,
+   "kind": "chain",
+   "last_verified_date": "2026-11-18",
+   "latitude": 42.33301,
+   "longitude": -83.04901,
+   "name": "Dessert Oasis Coffee Roasters",
+   "neighborhood": "Downtown",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Shop website docr.coffee (Detroit cafe page), Wanderlog, Roadtrippers",
+   "tags": [
+    "roaster"
+   ]
+  },
+  {
+   "address": "9321 Rosa Parks Blvd, Detroit, MI 48206",
+   "hours": {
+    "fri": {
+     "close": "21:00",
+     "open": "08:00"
+    },
+    "mon": null,
+    "sat": {
+     "close": "21:00",
+     "open": "09:00"
+    },
+    "sun": {
+     "close": "18:00",
+     "open": "09:00"
+    },
+    "thu": {
+     "close": "21:00",
+     "open": "08:00"
+    },
+    "tue": {
+     "close": "21:00",
+     "open": "08:00"
+    },
+    "wed": {
+     "close": "21:00",
+     "open": "08:00"
+    }
+   },
+   "id": "59237d90-a458-4d9f-9083-4285e7efaf42",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-11-18",
+   "latitude": 42.37752,
+   "longitude": -83.10053,
+   "name": "The Congregation",
+   "neighborhood": "Boston Edison",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "thecongregationdetroit.com listing, TripAdvisor, Wanderlog, restaurantji (updated Nov 12, 2026)",
+   "tags": []
+  },
+  {
+   "address": "660 Woodward Ave, Detroit, MI 48226",
+   "hours": {
+    "fri": {
+     "close": "17:30",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "17:30",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "19:00",
+     "open": "09:00"
+    },
+    "sun": {
+     "close": "17:00",
+     "open": "09:00"
+    },
+    "thu": {
+     "close": "17:30",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "17:30",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "17:30",
+     "open": "07:00"
+    }
+   },
+   "id": "9b919280-35e1-4721-90b2-9533b5feded8",
+   "is_published": true,
+   "kind": "chain",
+   "last_verified_date": "2026-11-18",
+   "latitude": 42.33124,
+   "longitude": -83.04566,
+   "name": "Roasting Plant Detroit",
+   "neighborhood": "Downtown",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Shop website roastingplant.com/locations, Wanderlog, TripAdvisor, Roadtrippers",
+   "tags": [
+    "roaster"
+   ]
+  },
+  {
+   "address": "2124 Michigan Ave, Detroit, MI 48216",
+   "hours": {
+    "fri": {
+     "close": "18:00",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "18:00",
+     "open": "08:00"
+    },
+    "sun": {
+     "close": "16:00",
+     "open": "08:00"
+    },
+    "thu": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "17:00",
+     "open": "07:00"
+    }
+   },
+   "id": "3f445f00-5757-4375-aad2-684550103fdf",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-11-18",
+   "latitude": 42.33165,
+   "longitude": -83.0756,
+   "name": "Alba",
+   "neighborhood": "Corktown",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "alba-coffee.com listing, Wanderlog, Shooki review (June 2026), restaurantji",
+   "tags": []
+  },
+  {
+   "address": "1236 Michigan Ave, Detroit, MI 48226",
+   "hours": {
+    "fri": {
+     "close": "15:00",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "15:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "15:00",
+     "open": "07:00"
+    },
+    "sun": {
+     "close": "15:00",
+     "open": "07:00"
+    },
+    "thu": {
+     "close": "15:00",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "15:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "15:00",
+     "open": "07:00"
+    }
+   },
+   "id": "5645eb38-9b36-4f5d-ad99-abfe1b013a23",
+   "is_published": true,
+   "kind": "chain",
+   "last_verified_date": "2026-11-18",
+   "latitude": 42.33177,
+   "longitude": -83.0629,
+   "name": "James Oliver Coffee",
+   "neighborhood": "Corktown",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Shop website jamesolivercoffee.com/cafe, Wanderlog, Shooki review (May 2026), restaurantji",
+   "tags": [
+    "roaster"
+   ]
+  },
+  {
+   "address": "14447 E Jefferson Ave, Detroit, MI 48215",
+   "hours": {
+    "fri": {
+     "close": "14:00",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "14:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "15:00",
+     "open": "08:00"
+    },
+    "sun": {
+     "close": "15:00",
+     "open": "08:00"
+    },
+    "thu": {
+     "close": "14:00",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "14:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "14:00",
+     "open": "07:00"
+    }
+   },
+   "id": "d923308c-1d32-4906-aa64-ce8570ca4635",
+   "is_published": true,
+   "kind": "chain",
+   "last_verified_date": "2026-11-18",
+   "latitude": 42.37358,
+   "longitude": -82.94344,
+   "name": "Yellow Light Coffee and Donuts",
+   "neighborhood": "Jefferson-Chalmers",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "yellowlightdetroit.com listing, Wanderlog, ezCater, restaurantji",
+   "tags": [
+    "roaster"
+   ]
+  },
+  {
+   "address": "445 W Forest Ave, Detroit, MI 48201",
+   "hours": {
+    "fri": {
+     "close": "23:00",
+     "open": "08:00"
+    },
+    "mon": {
+     "close": "17:00",
+     "open": "08:00"
+    },
+    "sat": {
+     "close": "23:00",
+     "open": "08:00"
+    },
+    "sun": {
+     "close": "23:00",
+     "open": "08:00"
+    },
+    "thu": {
+     "close": "23:00",
+     "open": "08:00"
+    },
+    "tue": {
+     "close": "17:00",
+     "open": "08:00"
+    },
+    "wed": {
+     "close": "23:00",
+     "open": "08:00"
+    }
+   },
+   "id": "fc13c154-4b35-4255-b657-e1d976c1acd6",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-11-18",
+   "latitude": 42.35325,
+   "longitude": -83.06616,
+   "name": "Cafe Sous Terre",
+   "neighborhood": "Midtown",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Shop website cafesousterre.com/faq, Wanderlog, restaurantji",
+   "tags": []
+  },
+  {
+   "address": "2517 Russell St, Detroit, MI 48207",
+   "hours": {
+    "fri": {
+     "close": "15:00",
+     "open": "08:00"
+    },
+    "mon": {
+     "close": "15:00",
+     "open": "08:00"
+    },
+    "sat": {
+     "close": "15:00",
+     "open": "08:00"
+    },
+    "sun": null,
+    "thu": {
+     "close": "15:00",
+     "open": "08:00"
+    },
+    "tue": {
+     "close": "15:00",
+     "open": "08:00"
+    },
+    "wed": {
+     "close": "15:00",
+     "open": "08:00"
+    }
+   },
+   "id": "3d1c6c89-5376-4334-9ad1-19684f58d2a2",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-11-18",
+   "latitude": 42.34616,
+   "longitude": -83.04047,
+   "name": "Germack Roasting Co.",
+   "neighborhood": "Eastern Market",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "restaurantji (updated Nov 13, 2026), Eastern Market Instagram (Sept 2026)",
+   "tags": [
+    "roaster"
+   ]
+  },
+  {
+   "address": "4830 Cass Ave Ste A, Detroit, MI 48201",
+   "hours": {
+    "fri": {
+     "close": "18:00",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "18:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "15:00",
+     "open": "08:00"
+    },
+    "sun": {
+     "close": "15:00",
+     "open": "08:00"
+    },
+    "thu": {
+     "close": "18:00",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "18:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "18:00",
+     "open": "07:00"
+    }
+   },
+   "id": "e813c90b-8d94-5436-92e3-b4842c303301",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.35539897,
+   "longitude": -83.06619404,
+   "name": "-320\u00b0 Coffee & Creamery",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/13573758590 (ODbL)",
+   "tags": []
+  },
+  {
+   "address": "14800 Southfield Rd, Allen Park, MI 48101",
+   "hours": {
+    "fri": {
+     "close": "23:00",
+     "open": "05:30"
+    },
+    "mon": {
+     "close": "22:00",
+     "open": "05:30"
+    },
+    "sat": {
+     "close": "23:00",
+     "open": "05:30"
+    },
+    "sun": {
+     "close": "22:00",
+     "open": "05:30"
+    },
+    "thu": {
+     "close": "22:00",
+     "open": "05:30"
+    },
+    "tue": {
+     "close": "22:00",
+     "open": "05:30"
+    },
+    "wed": {
+     "close": "22:00",
+     "open": "05:30"
+    }
+   },
+   "id": "b7f59d6a-8227-5c01-ab0f-41df53a07a7a",
+   "is_published": true,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.257198011417,
+   "longitude": -83.198690381851,
+   "name": "7 Brew Coffee",
+   "neighborhood": "Allen Park",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/13141148004 (ODbL)",
+   "tags": [
+    "drive through"
+   ]
+  },
+  {
+   "address": "600 W Lafayette Blvd, Detroit, MI 48226",
+   "hours": {
+    "fri": {
+     "close": "14:00",
+     "open": "06:00"
+    },
+    "mon": {
+     "close": "14:00",
+     "open": "06:00"
+    },
+    "sat": {
+     "close": "14:00",
+     "open": "06:00"
+    },
+    "sun": {
+     "close": "14:00",
+     "open": "06:00"
+    },
+    "thu": {
+     "close": "14:00",
+     "open": "06:00"
+    },
+    "tue": {
+     "close": "14:00",
+     "open": "06:00"
+    },
+    "wed": {
+     "close": "14:00",
+     "open": "06:00"
+    }
+   },
+   "id": "3d73ee9d-4b93-5391-b4aa-64f4cf9e99dd",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.32898796,
+   "longitude": -83.05444356,
+   "name": "A.M. Buzz",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/13393186801 (ODbL)",
+   "tags": [
+    "bagel",
+    "breakfast",
+    "diner",
+    "pancake",
+    "sandwich",
+    "sausage"
+   ]
+  },
+  {
+   "address": "19180 Grand River Avenue, Detroit, MI 48219",
+   "hours": {},
+   "id": "ea6774f8-b53a-5099-87cc-f04b87d0fc69",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.4057657,
+   "longitude": -83.2301329,
+   "name": "Always Brewing Detroit",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/3353358716, not yet verified",
+   "tags": [
+    "wifi"
+   ]
+  },
+  {
+   "address": "Dearborn Heights, MI",
+   "hours": {},
+   "id": "6ad3f84c-f1ec-567f-a031-944c46ff977d",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3262067,
+   "longitude": -83.292445,
+   "name": "Ananas Cafe",
+   "neighborhood": "Dearborn Heights",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/314668221, not yet verified",
+   "tags": [
+    "sandwich"
+   ]
+  },
+  {
+   "address": "6831 Schaefer Road, Dearborn, MI",
+   "hours": {},
+   "id": "94ac58ad-c06d-5f27-8c7b-50736378705c",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3409008,
+   "longitude": -83.177138,
+   "name": "Ananas Cafe - Dearborn",
+   "neighborhood": "Dearborn",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/9678967996, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "567 Livernois, Ferndale, MI 48220",
+   "hours": {
+    "fri": {
+     "close": "16:00",
+     "open": "09:30"
+    },
+    "mon": {
+     "close": "16:00",
+     "open": "09:30"
+    },
+    "sat": {
+     "close": "16:00",
+     "open": "09:30"
+    },
+    "sun": {
+     "close": "16:00",
+     "open": "09:30"
+    },
+    "thu": {
+     "close": "16:00",
+     "open": "09:30"
+    },
+    "tue": {
+     "close": "16:00",
+     "open": "09:30"
+    },
+    "wed": {
+     "close": "16:00",
+     "open": "09:30"
+    }
+   },
+   "id": "d9d6492c-fd50-5641-a4ee-53f98c7796db",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.45054397,
+   "longitude": -83.1427425,
+   "name": "Ashe Coffee",
+   "neighborhood": "Ferndale",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/8842502795 (ODbL)",
+   "tags": []
+  },
+  {
+   "address": "Detroit, MI",
+   "hours": {},
+   "id": "68d03a85-362b-5ec4-9c7e-46e8a48b9e6d",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3361413,
+   "longitude": -83.0493045,
+   "name": "Ashe Supply Co",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/4661181832, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "541 Monroe Street, Detroit, MI 48224",
+   "hours": {},
+   "id": "4995adf1-b4cc-59f0-ac8c-a16745daf468",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3354104,
+   "longitude": -83.0419647,
+   "name": "Astoria Pastry Shop",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/201798925, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "1075 Woodward Avenue, Detroit, MI 48226",
+   "hours": {},
+   "id": "21cf5bbd-b797-5227-b746-f84641fff13a",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3327374,
+   "longitude": -83.0479722,
+   "name": "Avalon Bakery",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/5948850128, not yet verified",
+   "tags": [
+    "outdoor seating"
+   ]
+  },
+  {
+   "address": "4224 3rd St, Detroit, MI 48201-1614",
+   "hours": {
+    "fri": {
+     "close": "14:30",
+     "open": "06:30"
+    },
+    "sat": {
+     "close": "14:30",
+     "open": "08:00"
+    },
+    "thu": {
+     "close": "14:30",
+     "open": "06:30"
+    },
+    "tue": {
+     "close": "14:30",
+     "open": "06:30"
+    },
+    "wed": {
+     "close": "14:30",
+     "open": "06:30"
+    }
+   },
+   "id": "244db7bc-109a-55a5-bb7f-ee7430cf7cf8",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.34960882,
+   "longitude": -83.06814339,
+   "name": "AWAKE Cafe Detroit",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/7629440001 (ODbL)",
+   "tags": []
+  },
+  {
+   "address": "15010 W Warren Ave, Dearborn, MI 48126-1352",
+   "hours": {
+    "fri": {
+     "close": "00:00",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "23:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "00:00",
+     "open": "07:00"
+    },
+    "sun": {
+     "close": "23:00",
+     "open": "07:00"
+    },
+    "thu": {
+     "close": "23:00",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "23:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "23:00",
+     "open": "07:00"
+    }
+   },
+   "id": "eccc1daf-6455-5db9-886b-8790b8c3f967",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.34404084,
+   "longitude": -83.19124328,
+   "name": "Azal Coffee",
+   "neighborhood": "Dearborn",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/11519765169 (ODbL)",
+   "tags": [
+    "arab"
+   ]
+  },
+  {
+   "address": "25093 Michigan Ave, Dearborn, MI 48124",
+   "hours": {
+    "fri": {
+     "close": "21:00",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "20:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "21:00",
+     "open": "07:00"
+    },
+    "sun": {
+     "close": "20:00",
+     "open": "07:00"
+    },
+    "thu": {
+     "close": "20:00",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "20:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "20:00",
+     "open": "07:00"
+    }
+   },
+   "id": "f571dc13-d263-5917-88dd-61e165f92a2d",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.297520259517,
+   "longitude": -83.282327057445,
+   "name": "Bakri Coffee & Bakery",
+   "neighborhood": "Dearborn",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap way/1205030192 (ODbL)",
+   "tags": [
+    "drive through"
+   ]
+  },
+  {
+   "address": "1533 Winder Street, Detroit, MI",
+   "hours": {},
+   "id": "776d3eb2-39bb-58db-a139-8f2a43b40f7a",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3469139,
+   "longitude": -83.0380309,
+   "name": "Bea\u2019s Detroit -Cafe",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/9742304213, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "Detroit, MI",
+   "hours": {},
+   "id": "8819fbdc-3644-500d-bce1-e443c3da2c86",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3202048,
+   "longitude": -83.1062029,
+   "name": "Bella's Coffee House",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/4382514731, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "Allen Park, MI",
+   "hours": {},
+   "id": "537ee6ed-7c19-5500-aaa2-37e0eb14e283",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.2598051,
+   "longitude": -83.2072362,
+   "name": "Biggby Coffee",
+   "neighborhood": "Allen Park",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/8641781698, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "17410 Ecorse Road, , MI",
+   "hours": {},
+   "id": "802e0f24-8d0a-5c64-b19e-ca88865784cd",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.2568966,
+   "longitude": -83.2242268,
+   "name": "Biggby Coffee",
+   "neighborhood": "Allen Park",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/13296589816, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "23190 West Outer Drive, Allen Park, MI 48101",
+   "hours": {},
+   "id": "7229916a-1956-5ed8-a734-85316ba7c16b",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.2772669,
+   "longitude": -83.2140559,
+   "name": "Biggby Coffee",
+   "neighborhood": "Allen Park",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/8236542184, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "3389 Greenfield Road, Dearborn, MI 48120",
+   "hours": {},
+   "id": "fff35b87-1753-5406-8774-6a0b111fe054",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3068969,
+   "longitude": -83.1887028,
+   "name": "Biggby Coffee",
+   "neighborhood": "Dearborn",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/5285414221, not yet verified",
+   "tags": [
+    "wifi"
+   ]
+  },
+  {
+   "address": "Dearborn Heights, MI",
+   "hours": {},
+   "id": "174c2da6-c2c3-55b1-a789-536ee1737c32",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3038986,
+   "longitude": -83.2517728,
+   "name": "Biggby Coffee",
+   "neighborhood": "Dearborn Heights",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/1503605078, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "Dearborn Heights, MI",
+   "hours": {},
+   "id": "b4b73fdd-5654-5932-91ba-0b77d18abb08",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3264262,
+   "longitude": -83.287895,
+   "name": "Biggby Coffee",
+   "neighborhood": "Dearborn Heights",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/2370921723, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "Detroit, MI",
+   "hours": {},
+   "id": "4b3b47ea-fcae-5ba8-8cb0-4769ee26f436",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3532624,
+   "longitude": -83.0555651,
+   "name": "Biggby Coffee",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/11118356388, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "750 West 9 Mile Road, Ferndale, MI 48220",
+   "hours": {},
+   "id": "987e8971-f578-56cb-a4e5-5d8296d7e217",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.4607574,
+   "longitude": -83.1436948,
+   "name": "Biggby Coffee",
+   "neighborhood": "Ferndale",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/4962249569, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "3470 Holbrook Street, , MI",
+   "hours": {},
+   "id": "b32d4407-9982-5a85-bdc6-54c7cac11c40",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3964096,
+   "longitude": -83.0487125,
+   "name": "Boostan Cafe",
+   "neighborhood": "Hamtramck",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/4944146521, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "23403 Kean Street, , MI 48124",
+   "hours": {},
+   "id": "bf6c9cdd-22d4-5a21-a55e-2bae2b06e9db",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3001364,
+   "longitude": -83.2640715,
+   "name": "Brazen Bagels",
+   "neighborhood": "Dearborn Heights",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/14162458702, not yet verified",
+   "tags": [
+    "bagel"
+   ]
+  },
+  {
+   "address": "2671 Brush Street, Detroit, MI 48201",
+   "hours": {},
+   "id": "821c110c-db05-500c-a0a6-102c8e3e37e9",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3444054,
+   "longitude": -83.0505592,
+   "name": "Brush Park Bodega",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/11771154022, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "Dearborn Heights, MI",
+   "hours": {},
+   "id": "9067f911-16d0-5a0a-b9e1-b3adca4d10a2",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3045741,
+   "longitude": -83.2490549,
+   "name": "Bubbleology",
+   "neighborhood": "Dearborn Heights",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/8735099410, not yet verified",
+   "tags": [
+    "outdoor seating",
+    "bubble tea"
+   ]
+  },
+  {
+   "address": "441 West Canfield Street, Detroit, MI 48201",
+   "hours": {},
+   "id": "8de774ac-cd16-51b9-ad34-6fbd3e7b53fb",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3511325,
+   "longitude": -83.0657091,
+   "name": "Cafe",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/13340863943, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "2287 Holbrook St, Hamtramck, MI 48212-3444",
+   "hours": {
+    "fri": {
+     "close": "21:00",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "21:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "19:00",
+     "open": "10:00"
+    },
+    "sun": {
+     "close": "19:00",
+     "open": "10:00"
+    },
+    "thu": {
+     "close": "21:00",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "21:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "21:00",
+     "open": "07:00"
+    }
+   },
+   "id": "efdc1d06-43c1-5f7f-ae03-69ffeaa1926f",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.39188775,
+   "longitude": -83.06000982,
+   "name": "Cafe 1923",
+   "neighborhood": "Hamtramck",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/3685625573 (ODbL)",
+   "tags": [
+    "wifi"
+   ]
+  },
+  {
+   "address": "3100 Woodward, , MI",
+   "hours": {},
+   "id": "3ca4c61b-f4a9-55ef-b865-319b8b4b5b45",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3450051,
+   "longitude": -83.0559961,
+   "name": "Cafe Alto",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/7603362867, not yet verified",
+   "tags": [
+    "outdoor seating"
+   ]
+  },
+  {
+   "address": "Highland Park, MI",
+   "hours": {},
+   "id": "9cb34ede-2197-5847-be7c-76a1ff655803",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.380408,
+   "longitude": -83.0836572,
+   "name": "Caf\u00e9 Sonshine (by CDC)",
+   "neighborhood": "Highland Park",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/9135474539, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "2712 Riopelle Street, Detroit, MI",
+   "hours": {},
+   "id": "8034bb7b-de64-5faa-9310-42e002cf9d87",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3480988,
+   "longitude": -83.0394974,
+   "name": "Cairo Coffee",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/7089752210, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "Ferndale, MI",
+   "hours": {},
+   "id": "1cac0da8-63a4-597b-8583-c0b5960590b9",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.455862,
+   "longitude": -83.1307619,
+   "name": "Caribou Coffee",
+   "neighborhood": "Ferndale",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/452779810, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "4620 Cass Avenue, Detroit, MI 48201",
+   "hours": {},
+   "id": "ccaa84c8-ab4f-55b3-b255-6f1876d3010d",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3535074,
+   "longitude": -83.0648632,
+   "name": "Cass Cafe",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/826275865, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "686 Livernois Street, Ferndale, MI 48220",
+   "hours": {},
+   "id": "0a4b5d00-0c2e-5d4a-88c6-396553348b21",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.453211,
+   "longitude": -83.1430149,
+   "name": "Catfe Lounge",
+   "neighborhood": "Ferndale",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/4962249597, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "Dearborn Heights, MI",
+   "hours": {},
+   "id": "8346763a-8b16-50f2-b1c2-b27352ea7b27",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3058772,
+   "longitude": -83.2447334,
+   "name": "Cigaro",
+   "neighborhood": "Dearborn Heights",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/2365262180, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "6623 Allen Rd, Allen Park, MI 48101",
+   "hours": {
+    "fri": {
+     "close": "22:00",
+     "open": "09:00"
+    },
+    "mon": {
+     "close": "22:00",
+     "open": "09:00"
+    },
+    "sat": {
+     "close": "22:00",
+     "open": "09:00"
+    },
+    "sun": {
+     "close": "22:00",
+     "open": "09:00"
+    },
+    "thu": {
+     "close": "22:00",
+     "open": "09:00"
+    },
+    "tue": {
+     "close": "22:00",
+     "open": "09:00"
+    },
+    "wed": {
+     "close": "22:00",
+     "open": "09:00"
+    }
+   },
+   "id": "adba20cf-0554-5fb7-b119-32c55ee68564",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.2579947,
+   "longitude": -83.20909603,
+   "name": "City Coffeehouse",
+   "neighborhood": "Allen Park",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/7012890551 (ODbL)",
+   "tags": [
+    "outdoor seating"
+   ]
+  },
+  {
+   "address": "607 Shelby Street, Detroit, MI 48226",
+   "hours": {},
+   "id": "871b78a1-257e-5261-83f9-f3772a5c4046",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3293019,
+   "longitude": -83.0482787,
+   "name": "Coffee Down Under",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/9537266081, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "Hazel Park, MI",
+   "hours": {},
+   "id": "be94a21e-6d9b-510f-9049-126b0fee5fa5",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.4626382,
+   "longitude": -83.0270145,
+   "name": "Coney Island",
+   "neighborhood": "Hazel Park",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/694627390, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "Detroit, MI",
+   "hours": {},
+   "id": "94f84660-b506-528e-b2f0-a632c4752505",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3273709,
+   "longitude": -83.0486548,
+   "name": "Cork & Grind",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/5965225655, not yet verified",
+   "tags": [
+    "wifi",
+    "outdoor seating",
+    "wine",
+    "beer",
+    "breakfast"
+   ]
+  },
+  {
+   "address": "Dearborn, MI",
+   "hours": {},
+   "id": "9dd27516-163b-51fd-9716-afda16fd03d4",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3038515,
+   "longitude": -83.222233,
+   "name": "Cotswold Cottage Tea",
+   "neighborhood": "Dearborn",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/1168679106, not yet verified",
+   "tags": [
+    "tea"
+   ]
+  },
+  {
+   "address": "412 Peterboro St, Detroit, MI 48201",
+   "hours": {
+    "fri": {
+     "close": "16:00",
+     "open": "08:00"
+    },
+    "sat": {
+     "close": "16:00",
+     "open": "08:00"
+    },
+    "sun": {
+     "close": "15:00",
+     "open": "09:00"
+    },
+    "thu": {
+     "close": "16:00",
+     "open": "08:00"
+    }
+   },
+   "id": "218eb225-ffd6-59f2-8bd8-61c4027d7c64",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.34440274105,
+   "longitude": -83.060460081483,
+   "name": "Craig's Coffee",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/4119748256 (ODbL)",
+   "tags": []
+  },
+  {
+   "address": "20219 Carlysle St, Dearborn, MI 48124-3804",
+   "hours": {
+    "fri": {
+     "close": "17:00",
+     "open": "08:00"
+    },
+    "mon": {
+     "close": "17:00",
+     "open": "08:00"
+    },
+    "sat": {
+     "close": "17:00",
+     "open": "08:00"
+    },
+    "sun": {
+     "close": "17:00",
+     "open": "08:00"
+    },
+    "thu": {
+     "close": "17:00",
+     "open": "08:00"
+    },
+    "tue": {
+     "close": "17:00",
+     "open": "08:00"
+    },
+    "wed": {
+     "close": "17:00",
+     "open": "08:00"
+    }
+   },
+   "id": "ff85db5e-493d-50fb-90f2-4211739a1c84",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.28418451,
+   "longitude": -83.23478997,
+   "name": "Dellah Coffee & Brunch House",
+   "neighborhood": "Dearborn",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/10947609923 (ODbL)",
+   "tags": []
+  },
+  {
+   "address": "927 Hilton Rd, Ferndale, MI 48220",
+   "hours": {
+    "fri": {
+     "close": "20:00",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "20:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "20:00",
+     "open": "07:00"
+    },
+    "sun": {
+     "close": "20:00",
+     "open": "07:00"
+    },
+    "thu": {
+     "close": "20:00",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "20:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "20:00",
+     "open": "07:00"
+    }
+   },
+   "id": "f89b966d-807e-556b-a044-5b47f465d8fe",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.453928474132,
+   "longitude": -83.123202295134,
+   "name": "Dessert Oasis Coffee Roasters Ferndale",
+   "neighborhood": "Ferndale",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/12631128401 (ODbL)",
+   "tags": []
+  },
+  {
+   "address": "1820 East 9 Mile Road, , MI",
+   "hours": {},
+   "id": "85dd17dd-d0f5-5d43-9956-e4f6e87132a9",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.4609102,
+   "longitude": -83.1128363,
+   "name": "Detroit Fleet Food Truck Park",
+   "neighborhood": "Hazel Park",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/5018858521, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "22722 Ford Rd, Dearborn Heights, MI 48127",
+   "hours": {
+    "fri": {
+     "close": "23:00",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "23:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "00:00",
+     "open": "08:00"
+    },
+    "sun": {
+     "close": "23:00",
+     "open": "08:00"
+    },
+    "thu": {
+     "close": "23:00",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "23:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "23:00",
+     "open": "07:00"
+    }
+   },
+   "id": "ea72b3ed-cd6e-53e0-a26b-46c85c7ed128",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.32729061,
+   "longitude": -83.26225775,
+   "name": "Detroit Perk Coffee House",
+   "neighborhood": "Dearborn Heights",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/13920690546 (ODbL)",
+   "tags": []
+  },
+  {
+   "address": "7420 W McNichols Rd, Detroit, MI 48221",
+   "hours": {
+    "fri": {
+     "close": "15:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "15:00",
+     "open": "08:00"
+    },
+    "sun": {
+     "close": "15:00",
+     "open": "10:00"
+    },
+    "thu": {
+     "close": "15:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "15:00",
+     "open": "07:00"
+    }
+   },
+   "id": "1f8aa618-d261-52b9-ac25-b935c8ba94bf",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.41722908,
+   "longitude": -83.14561327,
+   "name": "Detroit Sip",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/7089785877 (ODbL)",
+   "tags": []
+  },
+  {
+   "address": "5125 Schaefer Rd, Dearborn, MI 48126",
+   "hours": {
+    "fri": {
+     "close": "00:00",
+     "open": "08:00"
+    },
+    "mon": {
+     "close": "00:00",
+     "open": "08:00"
+    },
+    "sat": {
+     "close": "00:00",
+     "open": "08:00"
+    },
+    "sun": {
+     "close": "00:00",
+     "open": "09:00"
+    },
+    "thu": {
+     "close": "00:00",
+     "open": "08:00"
+    },
+    "tue": {
+     "close": "00:00",
+     "open": "08:00"
+    },
+    "wed": {
+     "close": "00:00",
+     "open": "08:00"
+    }
+   },
+   "id": "f3544df8-7051-5863-a60a-286561de2f2b",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.325186065967,
+   "longitude": -83.176304728321,
+   "name": "Diwan Cafe",
+   "neighborhood": "Dearborn",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/8301810322 (ODbL)",
+   "tags": [
+    "tea"
+   ]
+  },
+  {
+   "address": "Dearborn Heights, MI",
+   "hours": {},
+   "id": "ea07ba9d-17dc-5374-9c0a-90bf2932f23e",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3999642,
+   "longitude": -83.2954004,
+   "name": "Donutown",
+   "neighborhood": "Dearborn Heights",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/360954903, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "1215 Griswold Street, Detroit, MI 48226",
+   "hours": {},
+   "id": "58b7f22c-bab7-5b87-968e-342235e27dc1",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3328869,
+   "longitude": -83.0498269,
+   "name": "Eatori Market",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/11737203225, not yet verified",
+   "tags": [
+    "italian"
+   ]
+  },
+  {
+   "address": "4746 West Vernor Highway, Detroit, MI 48209",
+   "hours": {},
+   "id": "7c47c43b-ae96-5de8-97b1-9db1d24e9156",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3190535,
+   "longitude": -83.0992621,
+   "name": "El Artesano, LLC",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/375186844, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "12041 Dexter Avenue, Detroit, MI 48206",
+   "hours": {},
+   "id": "e4699ffd-2170-5fe3-b0da-c66c1316e60b",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3814276,
+   "longitude": -83.1255962,
+   "name": "Eleos Coffee",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/11793261326, not yet verified",
+   "tags": [
+    "coffee",
+    "sandwich"
+   ]
+  },
+  {
+   "address": "19231 Grand River Ave, Detroit, MI 48223",
+   "hours": {
+    "fri": {
+     "close": "20:00",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "20:00",
+     "open": "07:00"
+    },
+    "thu": {
+     "close": "20:00",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "20:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "20:00",
+     "open": "07:00"
+    }
+   },
+   "id": "f56595e2-9f82-5b4c-99bc-6f36e7b2238a",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.40561345,
+   "longitude": -83.23113794,
+   "name": "Elias Donuts",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap way/316896178 (ODbL)",
+   "tags": []
+  },
+  {
+   "address": "Detroit, MI",
+   "hours": {},
+   "id": "54d7e53b-7132-5c97-8240-8331564fcb64",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3351162,
+   "longitude": -83.0418087,
+   "name": "Europa Cafe",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/1262468197, not yet verified",
+   "tags": [
+    "international"
+   ]
+  },
+  {
+   "address": "Grosse Pointe, MI",
+   "hours": {},
+   "id": "7bac8ca4-4c05-57ba-90ae-11fe4bfe46d8",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.4354864,
+   "longitude": -82.9684342,
+   "name": "Flic of the Wrist Eatery",
+   "neighborhood": "Grosse Pointe",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/610865728, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "4750 Woodward Avenue, Detroit, MI",
+   "hours": {},
+   "id": "77890782-f3d1-524b-aa1c-3437a4758bf3",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.355682,
+   "longitude": -83.0631873,
+   "name": "Hannan Cafe",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/5922816018, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "22801 Woodward Ave, Ferndale, MI 48220",
+   "hours": {
+    "fri": {
+     "close": "19:00",
+     "open": "12:00"
+    },
+    "sat": {
+     "close": "19:00",
+     "open": "11:00"
+    },
+    "sun": {
+     "close": "18:00",
+     "open": "11:00"
+    }
+   },
+   "id": "d7103a70-1066-587d-b14a-3b480c4c4fb3",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.46092918,
+   "longitude": -83.13549639,
+   "name": "Honey Dirt Coffee Company",
+   "neighborhood": "Ferndale",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/13376503180 (ODbL)",
+   "tags": []
+  },
+  {
+   "address": "2233 Park Avenue, , MI",
+   "hours": {},
+   "id": "a6213417-5100-5490-a295-264de620ff9e",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3378896,
+   "longitude": -83.0538867,
+   "name": "Hot Taco",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/5958620985, not yet verified",
+   "tags": [
+    "mexican"
+   ]
+  },
+  {
+   "address": "400 Renaissance Drive West, Detroit, MI 48243",
+   "hours": {},
+   "id": "6247fd21-e09c-5922-b462-d8fd6ced312e",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3289907,
+   "longitude": -83.0397978,
+   "name": "illy",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/4121449547, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "1031 Mason St, Dearborn, MI 48124",
+   "hours": {
+    "fri": {
+     "close": "00:00",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "00:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "00:00",
+     "open": "08:00"
+    },
+    "sun": {
+     "close": "00:00",
+     "open": "08:00"
+    },
+    "thu": {
+     "close": "00:00",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "00:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "00:00",
+     "open": "07:00"
+    }
+   },
+   "id": "ba5b56c1-1bdb-59eb-816a-5adc8c2b514e",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.305344347335,
+   "longitude": -83.245704174042,
+   "name": "Jabal Coffee House",
+   "neighborhood": "Dearborn",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/13626891442 (ODbL)",
+   "tags": [
+    "wifi"
+   ]
+  },
+  {
+   "address": "165 West 9 Mile Road, Ferndale, MI 48220",
+   "hours": {},
+   "id": "aaf79a2b-6e51-538c-842e-21a809106740",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.4604689,
+   "longitude": -83.1358226,
+   "name": "Java Hutt",
+   "neighborhood": "Ferndale",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/4957523230, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "Dearborn Heights, MI",
+   "hours": {},
+   "id": "f2375d9d-09f9-5644-a7df-923e920a79ac",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3057817,
+   "longitude": -83.2448252,
+   "name": "Kung Fu Tea",
+   "neighborhood": "Dearborn Heights",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/10935072947, not yet verified",
+   "tags": [
+    "bubble tea"
+   ]
+  },
+  {
+   "address": "1514 Washington Boulevard, Detroit, MI 48226",
+   "hours": {},
+   "id": "3d8513b7-6db4-5339-b94f-8923eb6d2645",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3348343,
+   "longitude": -83.0505896,
+   "name": "La Pecora Nera",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/5961345266, not yet verified",
+   "tags": [
+    "outdoor seating",
+    "italian",
+    "sandwich"
+   ]
+  },
+  {
+   "address": "1492 Gratiot Ave, Detroit, MI 48207",
+   "hours": {
+    "fri": {
+     "close": "19:00",
+     "open": "08:00"
+    },
+    "mon": {
+     "close": "19:00",
+     "open": "08:00"
+    },
+    "sat": {
+     "close": "19:00",
+     "open": "08:00"
+    },
+    "sun": {
+     "close": "19:00",
+     "open": "08:00"
+    },
+    "thu": {
+     "close": "19:00",
+     "open": "08:00"
+    },
+    "tue": {
+     "close": "19:00",
+     "open": "08:00"
+    },
+    "wed": {
+     "close": "19:00",
+     "open": "08:00"
+    }
+   },
+   "id": "62196505-7ff4-5d3b-ae4d-1dff783b707c",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.344665,
+   "longitude": -83.037499,
+   "name": "La Ventana Cafe",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/12099075981 (ODbL)",
+   "tags": [
+    "outdoor seating"
+   ]
+  },
+  {
+   "address": "15236 East 7 Mile Road, Detroit, MI",
+   "hours": {},
+   "id": "1a8ae9ab-ada2-5f56-bbab-e1e1b9fb308e",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.4351646,
+   "longitude": -82.9643075,
+   "name": "Lape Soul Food",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/5796160556, not yet verified",
+   "tags": [
+    "southern"
+   ]
+  },
+  {
+   "address": "3030 Casmere Street, , MI",
+   "hours": {},
+   "id": "c0e40272-9219-531b-a892-eb3d22426de5",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.4024849,
+   "longitude": -83.0600967,
+   "name": "Living Zen Organics",
+   "neighborhood": "Hamtramck",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/6831775716, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "2000 Michigan Avenue, Detroit, MI 48216",
+   "hours": {},
+   "id": "855412a7-16a6-5531-ad95-ff42fb296163",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.33166,
+   "longitude": -83.0736829,
+   "name": "Lucky Detroit",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/7089744848, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "14339 Ford Road, Dearborn, MI 48126",
+   "hours": {},
+   "id": "8d627741-5299-5c2b-b61d-196180d9afac",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3292402,
+   "longitude": -83.1825837,
+   "name": "Manaeesh Cafe / Cheesecake",
+   "neighborhood": "Dearborn",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/9673474711, not yet verified",
+   "tags": [
+    "middle eastern"
+   ]
+  },
+  {
+   "address": "Detroit, MI",
+   "hours": {},
+   "id": "b1fad842-0779-5b63-85b0-10510846cc7d",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3214545,
+   "longitude": -83.0923858,
+   "name": "Mangonadas Del Barrio #2",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/351587020, not yet verified",
+   "tags": [
+    "ice cream"
+   ]
+  },
+  {
+   "address": "24606 Ford Road, Dearborn Heights, MI 48127",
+   "hours": {},
+   "id": "f37781c2-c20f-50ae-9a37-4f9fda74077c",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3271347,
+   "longitude": -83.2787391,
+   "name": "Melt n Dip",
+   "neighborhood": "Dearborn Heights",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/14057403373, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "3500 Russell Street, Detroit, MI 48207",
+   "hours": {},
+   "id": "747a99b5-981f-5abb-a39c-632277229542",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3523174,
+   "longitude": -83.0441586,
+   "name": "Milano Bakery & Cafe",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/4679409789, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "447 Milwaukee St E, Detroit, MI 48202-3235",
+   "hours": {
+    "fri": {
+     "close": "16:00",
+     "open": "06:00"
+    },
+    "mon": {
+     "close": "16:00",
+     "open": "06:00"
+    },
+    "sat": {
+     "close": "16:00",
+     "open": "08:00"
+    },
+    "sun": {
+     "close": "16:00",
+     "open": "08:00"
+    },
+    "thu": {
+     "close": "16:00",
+     "open": "06:00"
+    },
+    "tue": {
+     "close": "16:00",
+     "open": "06:00"
+    },
+    "wed": {
+     "close": "16:00",
+     "open": "06:00"
+    }
+   },
+   "id": "1fc33f46-f29e-537a-9e31-8c10cfbfd042",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.37126738,
+   "longitude": -83.06690088,
+   "name": "Milwaukee Caffe",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/14015519083 (ODbL)",
+   "tags": [
+    "wifi"
+   ]
+  },
+  {
+   "address": "546 East Larned Street, Detroit, MI 48226",
+   "hours": {},
+   "id": "e91e6fff-44c8-5ca0-b9f8-d69acc7e0612",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3317707,
+   "longitude": -83.0394233,
+   "name": "Minnie's Rhythm Caf\u00e9",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/8842132357, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "23440 Michigan Ave, Dearborn, MI 48124",
+   "hours": {
+    "fri": {
+     "close": "21:00",
+     "open": "06:00"
+    },
+    "mon": {
+     "close": "21:00",
+     "open": "06:00"
+    },
+    "sat": {
+     "close": "21:00",
+     "open": "07:00"
+    },
+    "sun": {
+     "close": "21:00",
+     "open": "07:00"
+    },
+    "thu": {
+     "close": "21:00",
+     "open": "06:00"
+    },
+    "tue": {
+     "close": "21:00",
+     "open": "06:00"
+    },
+    "wed": {
+     "close": "21:00",
+     "open": "06:00"
+    }
+   },
+   "id": "5d66c899-7931-5dd0-801f-b01f31eef8f0",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.30189583,
+   "longitude": -83.26441903,
+   "name": "Monday Coffee Club",
+   "neighborhood": "Dearborn",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap way/442637257 (ODbL)",
+   "tags": [
+    "outdoor seating"
+   ]
+  },
+  {
+   "address": "8045 Linwood Street, Detroit, MI 48206",
+   "hours": {},
+   "id": "3bcb8a9a-5a10-503b-8627-fcdcbbfcb6c9",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3649055,
+   "longitude": -83.103254,
+   "name": "Moondog Cafe",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/10936925891, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "Grosse Pointe, MI",
+   "hours": {},
+   "id": "eee79a53-3659-5f44-9702-395e51489eaa",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.4030739,
+   "longitude": -82.9384985,
+   "name": "Morningside Cafe",
+   "neighborhood": "Grosse Pointe",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/13577634312, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "17336 Lahser Rd, Detroit, MI 48219",
+   "hours": {
+    "fri": {
+     "close": "17:00",
+     "open": "08:00"
+    },
+    "sat": {
+     "close": "17:00",
+     "open": "08:00"
+    },
+    "thu": {
+     "close": "17:00",
+     "open": "08:00"
+    },
+    "tue": {
+     "close": "17:00",
+     "open": "08:00"
+    },
+    "wed": {
+     "close": "17:00",
+     "open": "08:00"
+    }
+   },
+   "id": "dac121d7-998b-5c22-a69c-05f059508a99",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.41702905,
+   "longitude": -83.2575582,
+   "name": "Motor City Java House",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/5918972091 (ODbL)",
+   "tags": []
+  },
+  {
+   "address": "Detroit, MI",
+   "hours": {},
+   "id": "801f0596-992b-551a-81b2-e4d0e8422313",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.320564,
+   "longitude": -83.095663,
+   "name": "Never\u00eda La Michoacana",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/353560248, not yet verified",
+   "tags": [
+    "ice cream"
+   ]
+  },
+  {
+   "address": "Hamtramck, MI",
+   "hours": {},
+   "id": "57edfc40-606d-5271-9406-b87f75d8aa20",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3986268,
+   "longitude": -83.0593487,
+   "name": "Oloman Cafe",
+   "neighborhood": "Hamtramck",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/4944146522, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "Dearborn, MI",
+   "hours": {},
+   "id": "f802422d-488a-5aec-ae53-da02650c3642",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3275873,
+   "longitude": -83.1763478,
+   "name": "Paradise Cafe",
+   "neighborhood": "Dearborn",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/7324507561, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "Detroit, MI",
+   "hours": {},
+   "id": "80b9eb3e-891c-52ac-8708-7454d8f72b18",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3297355,
+   "longitude": -83.0458996,
+   "name": "Peet's Coffee",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/10290156558, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "Dearborn, MI",
+   "hours": {},
+   "id": "8afd265a-05cd-5faf-ac6a-c2c7878ab6f8",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3207473,
+   "longitude": -83.1798319,
+   "name": "Pine Coast Caf\u00e9",
+   "neighborhood": "Dearborn",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/696130301, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "6655 Schaefer Rd, Dearborn, MI 48126",
+   "hours": {
+    "fri": {
+     "close": "00:00",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "23:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "00:00",
+     "open": "07:00"
+    },
+    "sun": {
+     "close": "23:00",
+     "open": "09:00"
+    },
+    "thu": {
+     "close": "23:00",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "23:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "23:00",
+     "open": "07:00"
+    }
+   },
+   "id": "3278a2ec-a4e0-5bea-a261-c6522f0cbab7",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.34014742,
+   "longitude": -83.17678215,
+   "name": "Qahwah House",
+   "neighborhood": "Dearborn",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/5964664877 (ODbL)",
+   "tags": []
+  },
+  {
+   "address": "22754 Woodward Ave, Ferndale, MI 48220",
+   "hours": {
+    "fri": {
+     "close": "21:00",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "20:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "21:00",
+     "open": "08:00"
+    },
+    "sun": {
+     "close": "20:00",
+     "open": "08:00"
+    },
+    "thu": {
+     "close": "20:00",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "20:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "20:00",
+     "open": "07:00"
+    }
+   },
+   "id": "aa273598-2468-5cc3-b6be-ed3b97daa900",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.46046481,
+   "longitude": -83.13402398,
+   "name": "Qahwati Caf\u00e9",
+   "neighborhood": "Ferndale",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/14135275052 (ODbL)",
+   "tags": [
+    "wifi",
+    "outdoor seating",
+    "tea",
+    "pastry"
+   ]
+  },
+  {
+   "address": "7706 Allen Road, Allen Park, MI 48101",
+   "hours": {},
+   "id": "6372cec8-ca55-5148-acd9-37da9f3b7ba2",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.2526714,
+   "longitude": -83.2165945,
+   "name": "Qamaria Yemeni Coffee Co.",
+   "neighborhood": "Allen Park",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/678136903, not yet verified",
+   "tags": [
+    "wifi"
+   ]
+  },
+  {
+   "address": "Dearborn Heights, MI",
+   "hours": {},
+   "id": "0f73f3f7-7d46-510e-8054-914b89cc699d",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.306247,
+   "longitude": -83.2446334,
+   "name": "Qargo Coffee",
+   "neighborhood": "Dearborn Heights",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/9905898368, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "5410 Allen Rd, Allen Park, MI 48101",
+   "hours": {
+    "fri": {
+     "close": "01:00",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "23:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "01:00",
+     "open": "07:00"
+    },
+    "sun": {
+     "close": "23:00",
+     "open": "08:00"
+    },
+    "thu": {
+     "close": "23:00",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "23:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "23:00",
+     "open": "07:00"
+    }
+   },
+   "id": "08a29d68-2e4b-5a36-a0be-115614467300",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.26370132,
+   "longitude": -83.20268654,
+   "name": "Qazzaz Coffee",
+   "neighborhood": "Allen Park",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap way/995265455 (ODbL)",
+   "tags": [
+    "wifi",
+    "outdoor seating",
+    "drive through"
+   ]
+  },
+  {
+   "address": "1611 Michigan Avenue, , MI 48216",
+   "hours": {},
+   "id": "f5cf3b41-64ed-5223-a25a-404665af03e7",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.331181,
+   "longitude": -83.0685139,
+   "name": "Rosette Market + Cafe",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/12691489801, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "700 Seward Ave, Detroit, MI 48202",
+   "hours": {
+    "fri": {
+     "close": "15:00",
+     "open": "06:30"
+    },
+    "mon": {
+     "close": "15:00",
+     "open": "06:30"
+    },
+    "sat": {
+     "close": "15:00",
+     "open": "08:00"
+    },
+    "sun": {
+     "close": "15:00",
+     "open": "08:00"
+    },
+    "thu": {
+     "close": "15:00",
+     "open": "06:30"
+    },
+    "tue": {
+     "close": "15:00",
+     "open": "06:30"
+    },
+    "wed": {
+     "close": "15:00",
+     "open": "06:30"
+    }
+   },
+   "id": "b1acf421-e4bc-58ff-a3f7-5d4df18989f2",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.373446787374,
+   "longitude": -83.081483244896,
+   "name": "Saturn Coffee",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/13145062252 (ODbL)",
+   "tags": [
+    "wifi",
+    "outdoor seating"
+   ]
+  },
+  {
+   "address": "2831 E Grand Blvd, Detroit, MI 48211",
+   "hours": {
+    "fri": {
+     "close": "16:00",
+     "open": "08:00"
+    },
+    "sat": {
+     "close": "16:00",
+     "open": "08:00"
+    },
+    "sun": {
+     "close": "16:00",
+     "open": "08:00"
+    },
+    "thu": {
+     "close": "16:00",
+     "open": "08:00"
+    },
+    "tue": {
+     "close": "16:00",
+     "open": "08:00"
+    },
+    "wed": {
+     "close": "16:00",
+     "open": "08:00"
+    }
+   },
+   "id": "469971bf-7c87-5b00-bb97-5b456e2e49a3",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3732898,
+   "longitude": -83.06407039,
+   "name": "Sepia Coffee",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/8004360676 (ODbL)",
+   "tags": [
+    "wifi"
+   ]
+  },
+  {
+   "address": "14300 West Warren Avenue, Dearborn, MI 48126",
+   "hours": {},
+   "id": "866ad522-e833-5fff-88bc-7d71430ce317",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3440997,
+   "longitude": -83.1831974,
+   "name": "Shatila Bakery",
+   "neighborhood": "Dearborn",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/4497330682, not yet verified",
+   "tags": [
+    "outdoor seating",
+    "arab"
+   ]
+  },
+  {
+   "address": "1464 Van Dyke, , MI",
+   "hours": {},
+   "id": "9eb41932-0ac5-5e32-9280-53e6a9042d07",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.355874,
+   "longitude": -82.9978855,
+   "name": "Snack Camp",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/8850917667, not yet verified",
+   "tags": [
+    "international"
+   ]
+  },
+  {
+   "address": "200 Grand River Ave, Detroit, MI 48226",
+   "hours": {
+    "fri": {
+     "close": "02:00",
+     "open": "09:00"
+    },
+    "mon": {
+     "close": "02:00",
+     "open": "09:00"
+    },
+    "sat": {
+     "close": "02:00",
+     "open": "09:00"
+    },
+    "sun": {
+     "close": "02:00",
+     "open": "09:00"
+    },
+    "thu": {
+     "close": "02:00",
+     "open": "09:00"
+    },
+    "tue": {
+     "close": "02:00",
+     "open": "09:00"
+    },
+    "wed": {
+     "close": "02:00",
+     "open": "09:00"
+    }
+   },
+   "id": "40e213ea-a553-5297-b629-15d726a7a2f6",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.33375173,
+   "longitude": -83.04989175,
+   "name": "SPKRBOX",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap way/309654236 (ODbL)",
+   "tags": [
+    "wifi"
+   ]
+  },
+  {
+   "address": "23005 Outer Drive, Allen Park, MI 48101",
+   "hours": {},
+   "id": "74a0b3ed-56c9-573c-a666-b5ef69c0d35a",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.2782993,
+   "longitude": -83.2155177,
+   "name": "Starbucks",
+   "neighborhood": "Allen Park",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/8236542171, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "12921 Michigan Avenue, Dearborn, MI 48126",
+   "hours": {},
+   "id": "377a8984-b854-5b6f-bb37-39645ae38bf9",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3238243,
+   "longitude": -83.1688722,
+   "name": "Starbucks",
+   "neighborhood": "Dearborn",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/6815019645, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "22155 Michigan Avenue, Dearborn, MI 48124",
+   "hours": {},
+   "id": "0cc156ef-a388-584f-9134-98a5636d0927",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3051528,
+   "longitude": -83.2469201,
+   "name": "Starbucks",
+   "neighborhood": "Dearborn",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/1502463184, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "1114 Washington Boulevard, Detroit, MI 48226",
+   "hours": {},
+   "id": "28e0d5b7-9561-55f6-8a7a-befd4dec8601",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3318519,
+   "longitude": -83.0505623,
+   "name": "Starbucks",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/9353565134, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "1327 8 Mile Road West, Detroit, MI 48203",
+   "hours": {},
+   "id": "69628ebf-0668-574f-8f5e-ed8709f04093",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.4460627,
+   "longitude": -83.1207135,
+   "name": "Starbucks",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/8847040001, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "18051 Mack Avenue, Detroit, MI 48224",
+   "hours": {},
+   "id": "025c5433-5684-59d3-b1b7-01a1a58086e1",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.4057894,
+   "longitude": -82.9161579,
+   "name": "Starbucks",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/5256432107, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "243 West Congress Street, Detroit, MI 48226",
+   "hours": {},
+   "id": "866a9c28-5bc7-5e1c-be04-45592dd863aa",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3287462,
+   "longitude": -83.0488919,
+   "name": "Starbucks",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/9537408438, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "5221 Gullen Mall, Detroit, MI 48202",
+   "hours": {},
+   "id": "36bc2881-a01f-5453-ba0d-b0062e040d62",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3584583,
+   "longitude": -83.0709067,
+   "name": "Starbucks",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/4119748263, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "777 Woodward Avenue, Detroit, MI 48226",
+   "hours": {},
+   "id": "15269789-a60d-59d2-b4ce-9434d533858c",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3311984,
+   "longitude": -83.0472108,
+   "name": "Starbucks",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/2983229795, not yet verified",
+   "tags": [
+    "wifi"
+   ]
+  },
+  {
+   "address": "1845 Southfield Road, Lincoln Park, MI 48146",
+   "hours": {},
+   "id": "24f02db7-72ec-56a9-875f-02a98ac4514b",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.2537847,
+   "longitude": -83.1910439,
+   "name": "Starbucks",
+   "neighborhood": "Lincoln Park",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/691993894, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "313 Park Avenue, Detroit, MI 48226",
+   "hours": {},
+   "id": "ade2e8eb-da94-5d87-b547-b9b0d790ee65",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3354581,
+   "longitude": -83.051429,
+   "name": "Statler Market",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/9920101632, not yet verified",
+   "tags": [
+    "french"
+   ]
+  },
+  {
+   "address": "Hamtramck, MI",
+   "hours": {},
+   "id": "3c0247ec-d2a7-57b3-b247-7bbfa6dcd3bb",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.369806,
+   "longitude": -83.0770787,
+   "name": "Stella Good Coffee",
+   "neighborhood": "Hamtramck",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/5346084613, not yet verified",
+   "tags": [
+    "wifi"
+   ]
+  },
+  {
+   "address": "Southfield, MI",
+   "hours": {},
+   "id": "9d4969ab-2237-559b-b56e-c7aa8e7573d0",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.4561392,
+   "longitude": -83.27774,
+   "name": "Sweet Asia Cafe",
+   "neighborhood": "Southfield",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/14434327400, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "817 Livernois Street, Ferndale, MI 48220",
+   "hours": {},
+   "id": "275658d3-927a-569b-b2c6-525cc9057c14",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.4531418,
+   "longitude": -83.1429934,
+   "name": "Tall Trees Cafe",
+   "neighborhood": "Ferndale",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/4962249598, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "Detroit, MI",
+   "hours": {},
+   "id": "c818dc57-623d-58ba-8d3f-eeca91397fe2",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3247047,
+   "longitude": -83.0128657,
+   "name": "Taloola Cafe",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/8446631172, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "4474 3rd Street, Detroit, MI 48201",
+   "hours": {},
+   "id": "3f77d864-487c-525c-b23e-32a6d09715d3",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3514195,
+   "longitude": -83.0691403,
+   "name": "The Bottom Line Coffee House",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/3281439557, not yet verified",
+   "tags": [
+    "wifi"
+   ]
+  },
+  {
+   "address": "Detroit, MI",
+   "hours": {},
+   "id": "e94787f2-f05a-5f13-a41f-d9b239615363",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3343951,
+   "longitude": -83.0453671,
+   "name": "the Broadway",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/3875115055, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "3620 Porter Street, Detroit, MI 48216",
+   "hours": {},
+   "id": "9f595e50-ae3f-5b60-a9c6-06a3ff2db00e",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3198295,
+   "longitude": -83.0859955,
+   "name": "The Grand Porter",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/353665911, not yet verified",
+   "tags": [
+    "wifi"
+   ]
+  },
+  {
+   "address": "Detroit, MI",
+   "hours": {},
+   "id": "441ca1ed-0555-556f-a160-84eb73d48385",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.339892,
+   "longitude": -83.0201797,
+   "name": "The Red Hook",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/9681172505, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "220 West 9 Mile Road, Ferndale, MI 48220",
+   "hours": {},
+   "id": "a90641f6-5f99-595f-8eb0-84ba97f8ab07",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.4608299,
+   "longitude": -83.1367365,
+   "name": "The Red Hook",
+   "neighborhood": "Ferndale",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/668015265, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "3965 Woodward Ave, Detroit, MI 48201",
+   "hours": {
+    "fri": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "17:00",
+     "open": "08:00"
+    },
+    "sun": {
+     "close": "14:00",
+     "open": "09:00"
+    },
+    "thu": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "17:00",
+     "open": "07:00"
+    }
+   },
+   "id": "2f02f1a5-374b-5099-8520-c57cf8df46df",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.350341867639,
+   "longitude": -83.060175779509,
+   "name": "The Red Hook - Midtown",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/3633669166 (ODbL)",
+   "tags": [
+    "wifi"
+   ]
+  },
+  {
+   "address": "8025 Agnes St, Detroit, MI 48214",
+   "hours": {
+    "fri": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "17:00",
+     "open": "08:00"
+    },
+    "sun": {
+     "close": "14:00",
+     "open": "09:00"
+    },
+    "thu": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "17:00",
+     "open": "07:00"
+    }
+   },
+   "id": "3b4f6f11-3d63-5800-b3f8-007a4e3234fe",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.35516942,
+   "longitude": -82.99704083,
+   "name": "The Red Hook Detroit",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/3308360566 (ODbL)",
+   "tags": [
+    "wifi"
+   ]
+  },
+  {
+   "address": "1541 West Canfield Street, Detroit, MI 48208",
+   "hours": {},
+   "id": "6619065d-85a2-5dc5-8722-3fca522b00d7",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3477266,
+   "longitude": -83.0772426,
+   "name": "The Roost",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/13970731891, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "Allen Park, MI",
+   "hours": {},
+   "id": "5ffc0736-e2be-5c66-b3a6-6df3b3b038ec",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.2693069,
+   "longitude": -83.2461979,
+   "name": "Tim Hortons",
+   "neighborhood": "Allen Park",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/13618291272, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "10005 West Warren Avenue, Dearborn, MI 48126",
+   "hours": {},
+   "id": "9ab89968-97c6-5155-9cbd-ee4f1af1227e",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.344096,
+   "longitude": -83.1576426,
+   "name": "Tim Hortons",
+   "neighborhood": "Dearborn",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/8691224298, not yet verified",
+   "tags": [
+    "wifi"
+   ]
+  },
+  {
+   "address": "21203 Michigan Avenue, Dearborn, MI 48124-2339",
+   "hours": {},
+   "id": "507b96f7-1c2c-5403-a2cd-2abdef89b3a8",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3074842,
+   "longitude": -83.2368939,
+   "name": "Tim Hortons",
+   "neighborhood": "Dearborn",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/683578045, not yet verified",
+   "tags": [
+    "drive through"
+   ]
+  },
+  {
+   "address": "24921 Ford Road, Dearborn, MI 48128",
+   "hours": {},
+   "id": "84e9b296-65f2-5062-96a9-3a923dd3351f",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3264786,
+   "longitude": -83.2813082,
+   "name": "Tim Hortons",
+   "neighborhood": "Dearborn",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/687664053, not yet verified",
+   "tags": [
+    "drive through"
+   ]
+  },
+  {
+   "address": "3550 Greenfield Road, Dearborn, MI 48120",
+   "hours": {},
+   "id": "0a12959e-0b84-54db-bc81-ef67389d9a2e",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3086569,
+   "longitude": -83.1883856,
+   "name": "Tim Hortons",
+   "neighborhood": "Dearborn",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/2379647010, not yet verified",
+   "tags": [
+    "wifi",
+    "drive through"
+   ]
+  },
+  {
+   "address": "Dearborn Heights, MI",
+   "hours": {},
+   "id": "c1862ae0-311f-5677-a0ca-dbf81930f2ae",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3996485,
+   "longitude": -83.2779879,
+   "name": "Tim Hortons",
+   "neighborhood": "Dearborn Heights",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/8619205144, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "4035 Telegraph Road, Dearborn Heights, MI 48125",
+   "hours": {},
+   "id": "2ff4afa4-285b-59cb-afbb-63e16c25fad5",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.2804682,
+   "longitude": -83.270196,
+   "name": "Tim Hortons",
+   "neighborhood": "Dearborn Heights",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/723919412, not yet verified",
+   "tags": [
+    "wifi",
+    "drive through"
+   ]
+  },
+  {
+   "address": "7205 North Telegraph Road, Dearborn Heights, MI 48127-1430",
+   "hours": {},
+   "id": "ad5a1c5f-e7a3-557e-a184-2502f22b486c",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.341729,
+   "longitude": -83.2740478,
+   "name": "Tim Hortons",
+   "neighborhood": "Dearborn Heights",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/323369506, not yet verified",
+   "tags": [
+    "wifi",
+    "drive through"
+   ]
+  },
+  {
+   "address": "Detroit, MI",
+   "hours": {},
+   "id": "8950dbb0-db15-5929-9c17-6b9047d92076",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3240811,
+   "longitude": -83.0087862,
+   "name": "Tim Hortons",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/636939760, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "10533 Gratiot Avenue, Detroit, MI 48213",
+   "hours": {},
+   "id": "fe0a66d6-bae5-5c34-b80a-dc821628a898",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.4008873,
+   "longitude": -83.0005925,
+   "name": "Tim Hortons",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/8365340859, not yet verified",
+   "tags": [
+    "drive through"
+   ]
+  },
+  {
+   "address": "22565 8 Mile Road, Detroit, MI 48219",
+   "hours": {},
+   "id": "a9d54e6c-32fb-5819-8595-e47383d7ecf8",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.4428072,
+   "longitude": -83.2660949,
+   "name": "Tim Hortons",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/9995453521, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "7201 East Jefferson Avenue, Detroit, MI 48214",
+   "hours": {},
+   "id": "6cd2eafd-bd78-538e-8fd3-eef8a1d8aaa5",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3476343,
+   "longitude": -83.0017483,
+   "name": "Tim Hortons",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/396273051, not yet verified",
+   "tags": [
+    "drive through"
+   ]
+  },
+  {
+   "address": "Ferndale, MI",
+   "hours": {},
+   "id": "c6888749-1f9e-5559-a56d-bad7132b8ecd",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.4564728,
+   "longitude": -83.1311656,
+   "name": "Tim Hortons",
+   "neighborhood": "Ferndale",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/452779809, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "Hamtramck, MI",
+   "hours": {},
+   "id": "0f1ea9ab-8fe9-56a7-85c5-5385aba21157",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3678378,
+   "longitude": -83.0747778,
+   "name": "Tim Hortons",
+   "neighborhood": "Hamtramck",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/5311493708, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "1825 East 8 Mile Road, Hazel Park, MI 48030-1740",
+   "hours": {},
+   "id": "3795c097-ba6c-5988-a582-ecda39b33306",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.4476881,
+   "longitude": -83.0848587,
+   "name": "Tim Hortons",
+   "neighborhood": "Hazel Park",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/10299385830, not yet verified",
+   "tags": [
+    "wifi",
+    "drive through"
+   ]
+  },
+  {
+   "address": "41-75 West 9 Mile Road, Hazel Park, MI 48030-1701",
+   "hours": {},
+   "id": "7955248f-e112-5967-84f5-7390c1669e3e",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.4608533,
+   "longitude": -83.1049325,
+   "name": "Tim Hortons",
+   "neighborhood": "Hazel Park",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/696466578, not yet verified",
+   "tags": [
+    "drive through"
+   ]
+  },
+  {
+   "address": "1360 Southfield Road, Lincoln Park, MI 48146",
+   "hours": {},
+   "id": "079de429-e2f1-5952-bc77-97c91fc029ed",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.2511961,
+   "longitude": -83.1788581,
+   "name": "Tim Hortons",
+   "neighborhood": "Lincoln Park",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/671858137, not yet verified",
+   "tags": [
+    "wifi",
+    "drive through"
+   ]
+  },
+  {
+   "address": "1727 Southfield Road, Lincoln Park, MI 48146-2261",
+   "hours": {},
+   "id": "7da5d96d-dff5-579e-8ef9-8ed212b747b9",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.2528179,
+   "longitude": -83.1878689,
+   "name": "Tim Hortons",
+   "neighborhood": "Lincoln Park",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/8497555235, not yet verified",
+   "tags": [
+    "drive through"
+   ]
+  },
+  {
+   "address": "22211 Coolidge Highway, Oak Park, MI 48237-2855",
+   "hours": {},
+   "id": "ad621084-3c33-5663-bf61-7616a38ccf87",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.459316,
+   "longitude": -83.1823692,
+   "name": "Tim Hortons",
+   "neighborhood": "Oak Park",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/8541859563, not yet verified",
+   "tags": [
+    "drive through"
+   ]
+  },
+  {
+   "address": "22400 Ecorse Road, Taylor, MI 48180",
+   "hours": {},
+   "id": "c6e20f72-715a-526c-97a7-994c0202a427",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.2562823,
+   "longitude": -83.2556228,
+   "name": "Tim Hortons",
+   "neighborhood": "Taylor",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate way/681265739, not yet verified",
+   "tags": [
+    "drive through"
+   ]
+  },
+  {
+   "address": "8460 Telegraph Road, Taylor, MI 48180-2373",
+   "hours": {},
+   "id": "0c2913d7-ff11-5e48-ba8e-5d0e1b9eb218",
+   "is_published": false,
+   "kind": "chain",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.2457479,
+   "longitude": -83.2703168,
+   "name": "Tim Hortons",
+   "neighborhood": "Taylor",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/8613880980, not yet verified",
+   "tags": [
+    "wifi",
+    "drive through"
+   ]
+  },
+  {
+   "address": "1464 Gratiot Avenue, , MI",
+   "hours": {},
+   "id": "8fdceaaf-4be4-5ef6-ae8b-13c3dc08c64a",
+   "is_published": false,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.3443905,
+   "longitude": -83.0377864,
+   "name": "Trinosophes Cafe",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "OpenStreetMap candidate node/5111341521, not yet verified",
+   "tags": []
+  },
+  {
+   "address": "11700 Woodward Ave, Detroit, MI 48203",
+   "hours": {
+    "fri": {
+     "close": "14:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "14:00",
+     "open": "07:00"
+    },
+    "sun": {
+     "close": "14:00",
+     "open": "07:00"
+    },
+    "thu": {
+     "close": "14:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "14:00",
+     "open": "07:00"
+    }
+   },
+   "id": "d9ab678e-60eb-5655-8a9c-02a6ac5cf62b",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.39294931,
+   "longitude": -83.08827032,
+   "name": "Woodland & Webb Cafe",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/14132610048 (ODbL)",
+   "tags": []
+  }
+ ]
 }
