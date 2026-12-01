@@ -1,7 +1,7 @@
 {
  "batch": 2,
  "generated": "2026-12-01",
- "notes": "Batch 2, Dec 1, 2026: the original 10 verified Detroit shops (batch 1, unchanged) merged with Ashton's Detroit coffee seed package. Seed places verified against live listings are published; all other seed candidates are kept unpublished until checked. OpenStreetMap data: (c) OpenStreetMap contributors, ODbL.",
+ "notes": "Batch 2, Dec 1, 2026: the original 10 verified Detroit shops (batch 1, unchanged) merged with Ashton's Detroit coffee seed package. Seed places verified against live listings are published; all other seed candidates are kept unpublished until checked. OpenStreetMap data: (c) OpenStreetMap contributors, ODbL. Brewtiful (both locations) added Dec 1, 2026, verified against live listings with Risha on site.",
  "shops": [
   {
    "address": "1948 Division St, Detroit, MI 48207",
@@ -3657,6 +3657,94 @@
    "photo_url": null,
    "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/14132610048 (ODbL)",
    "tags": []
+  },
+  {
+   "address": "20438 Plymouth Rd, Detroit, MI 48228",
+   "hours": {
+    "fri": {
+     "close": "18:00",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "18:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "18:00",
+     "open": "08:00"
+    },
+    "sun": null,
+    "thu": {
+     "close": "18:00",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "18:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "18:00",
+     "open": "07:00"
+    }
+   },
+   "id": "51276ce5-6da1-5e4c-99b4-071240eb8f59",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.372056,
+   "longitude": -83.240828,
+   "name": "Detroit Brew-ti-ful Coffee House",
+   "neighborhood": "Weatherby",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "detroitbrewtifulcoffeehouse.com listing, restaurantji, shopcoffee; verified Dec 1, 2026 (Risha on site)",
+   "tags": [
+    "wifi"
+   ]
+  },
+  {
+   "address": "14101 W McNichols Rd, Detroit, MI 48235",
+   "hours": {
+    "fri": {
+     "close": "18:00",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "18:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "18:00",
+     "open": "08:00"
+    },
+    "sun": null,
+    "thu": {
+     "close": "18:00",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "18:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "18:00",
+     "open": "07:00"
+    }
+   },
+   "id": "96c795cb-f4eb-554e-8d4b-7cf127291ca2",
+   "is_published": true,
+   "kind": "independent",
+   "last_verified_date": "2026-12-01",
+   "latitude": 42.416282,
+   "longitude": -83.18446,
+   "name": "Detroit Brewtiful Coffee House 2",
+   "neighborhood": "Detroit",
+   "photo_rights": null,
+   "photo_url": null,
+   "source": "detroitbrewtifulcoffeehouse.com listing, restaurantji, shopcoffee; verified Dec 1, 2026 (Risha on site)",
+   "tags": [
+    "wifi"
+   ]
   }
  ]
 }
