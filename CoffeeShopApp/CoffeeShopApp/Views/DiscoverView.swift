@@ -22,9 +22,21 @@ struct DiscoverView: View {
     @State private var criteria = ShopFilterCriteria()
     @State private var showFilters = false
     @State private var selectedShopID: UUID?
+    @State private var selectedDiscoveredID: String?
     @State private var showManualCheckIn = false
     @State private var navigationPath = NavigationPath()
     @State private var didCenterOnUser = false
+    @StateObject private var liveSearch = LiveSearchModel()
+    @State private var searchDebounce: Task<Void, Never>?
+    /// The map region currently on screen, for typed searches and the
+    /// Search This Area button (Sprint 8).
+    @State private var visibleRegion = MKCoordinateRegion(
+        center: DetroitCenter.coordinate,
+        span: MKCoordinateSpan(latitudeDelta: 0.09, longitudeDelta: 0.09)
+    )
+    /// Where the last nearby search ran, so the Search This Area button
+    /// only appears after the map moves away from it.
+    @State private var lastSearchedCenter: CLLocationCoordinate2D?
     @State private var cameraPosition = MapCameraPosition.region(
         MKCoordinateRegion(
             center: DetroitCenter.coordinate,
@@ -36,9 +48,31 @@ struct DiscoverView: View {
         ShopFilter.apply(shops, criteria: criteria, userLocation: locationService.lastLocation)
     }
 
+    /// Live results with directory matches removed (checked again here,
+    /// so a place saved by check in never shows twice), then filtered by
+    /// the same criteria as the directory (Sprint 8).
+    private var discoveredPlaces: [DiscoveredPlace] {
+        let unmatched = LivePlaceSearch.unmatched(liveSearch.places, against: shops)
+        return LivePlaceSearch.filterDiscovered(unmatched, criteria: criteria)
+    }
+
+    /// The one merged list both the map and the list draw from.
+    private var mergedItems: [DiscoverItem] {
+        LivePlaceSearch.merged(
+            shops: filteredShops,
+            places: discoveredPlaces,
+            userLocation: locationService.lastLocation
+        )
+    }
+
     private var selectedShop: Shop? {
         guard let selectedShopID else { return nil }
         return shops.first { $0.id == selectedShopID }
+    }
+
+    private var selectedDiscoveredPlace: DiscoveredPlace? {
+        guard let selectedDiscoveredID else { return nil }
+        return discoveredPlaces.first { $0.id == selectedDiscoveredID }
     }
 
     /// True while the directory itself is the thing on screen (loading,
@@ -79,6 +113,13 @@ struct DiscoverView: View {
                     GoneRecordView(message: "This shop is no longer in the directory.")
                 }
             }
+            .navigationDestination(for: String.self) { placeID in
+                if let place = liveSearch.places.first(where: { $0.id == placeID }) {
+                    DiscoveredPlaceDetailView(place: place)
+                } else {
+                    GoneRecordView(message: "This place is no longer in the live results.")
+                }
+            }
             .sheet(isPresented: $showFilters) {
                 FiltersView(
                     neighborhoods: ShopFilter.neighborhoods(in: shops),
@@ -91,17 +132,45 @@ struct DiscoverView: View {
                 ManualCheckInView()
             }
             .onChange(of: locationService.lastLocation) { _, location in
-                guard let location, !didCenterOnUser else { return }
-                didCenterOnUser = true
-                cameraPosition = .region(
-                    MKCoordinateRegion(
-                        center: location.coordinate,
-                        span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
+                guard let location else { return }
+                if !didCenterOnUser {
+                    didCenterOnUser = true
+                    cameraPosition = .region(
+                        MKCoordinateRegion(
+                            center: location.coordinate,
+                            span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
+                        )
                     )
-                )
+                }
+                if criteria.searchText.trimmingCharacters(in: .whitespaces).isEmpty {
+                    lastSearchedCenter = location.coordinate
+                    liveSearch.refreshNearby(center: location, directory: shops)
+                }
+            }
+            .onChange(of: criteria.searchText) { _, text in
+                searchDebounce?.cancel()
+                let query = text.trimmingCharacters(in: .whitespaces)
+                if query.isEmpty {
+                    liveSearch.clear()
+                    if let location = locationService.lastLocation {
+                        lastSearchedCenter = location.coordinate
+                        liveSearch.refreshNearby(center: location, directory: shops, force: true)
+                    }
+                    return
+                }
+                searchDebounce = Task {
+                    try? await Task.sleep(for: .milliseconds(400))
+                    guard !Task.isCancelled else { return }
+                    liveSearch.searchText(query, region: visibleRegion, directory: shops)
+                }
             }
             .onAppear {
                 locationService.requestOneShotLocation()
+                if let location = locationService.lastLocation,
+                   criteria.searchText.trimmingCharacters(in: .whitespaces).isEmpty {
+                    lastSearchedCenter = location.coordinate
+                    liveSearch.refreshNearby(center: location, directory: shops)
+                }
             }
         }
     }
@@ -152,11 +221,24 @@ struct DiscoverView: View {
                 Annotation(shop.name, coordinate: shop.coordinate) {
                     Button {
                         selectedShopID = shop.id
+                        selectedDiscoveredID = nil
                     } label: {
                         ShopPinView(shop: shop, isSelected: selectedShopID == shop.id)
                     }
                     .buttonStyle(.plain)
                     .accessibilityHint("Tap to preview this shop")
+                }
+            }
+            ForEach(discoveredPlaces) { place in
+                Annotation(place.name, coordinate: place.coordinate) {
+                    Button {
+                        selectedDiscoveredID = place.id
+                        selectedShopID = nil
+                    } label: {
+                        DiscoveredPinView(place: place, isSelected: selectedDiscoveredID == place.id)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityHint("Tap to preview this place")
                 }
             }
             UserAnnotation()
@@ -165,6 +247,9 @@ struct DiscoverView: View {
         .mapControls {
             MapUserLocationButton()
             MapCompass()
+        }
+        .onMapCameraChange { context in
+            visibleRegion = context.region
         }
         .ignoresSafeArea()
         .safeAreaInset(edge: .bottom) {
@@ -176,6 +261,14 @@ struct DiscoverView: View {
                 )
                 .padding(.horizontal, CoffeeSpacing.screenMargin)
                 .padding(.bottom, 8)
+            } else if let place = selectedDiscoveredPlace {
+                DiscoveredPlaceCardView(
+                    place: place,
+                    onTap: { navigationPath.append(place.id) },
+                    onClose: { selectedDiscoveredID = nil }
+                )
+                .padding(.horizontal, CoffeeSpacing.screenMargin)
+                .padding(.bottom, 8)
             }
         }
     }
@@ -184,7 +277,7 @@ struct DiscoverView: View {
 
     @ViewBuilder
     private var listView: some View {
-        if filteredShops.isEmpty {
+        if mergedItems.isEmpty {
             VStack(spacing: 14) {
                 Spacer()
                 Image(systemName: "magnifyingglass")
@@ -210,12 +303,22 @@ struct DiscoverView: View {
             }
         } else {
             List {
-                ForEach(filteredShops) { shop in
-                    NavigationLink(value: shop.id) {
-                        ShopRowView(
-                            shop: shop,
-                            distanceText: shop.distanceText(from: locationService.lastLocation)
-                        )
+                ForEach(mergedItems) { item in
+                    switch item {
+                    case .shop(let shop):
+                        NavigationLink(value: shop.id) {
+                            ShopRowView(
+                                shop: shop,
+                                distanceText: shop.distanceText(from: locationService.lastLocation)
+                            )
+                        }
+                    case .discovered(let place):
+                        NavigationLink(value: place.id) {
+                            DiscoveredPlaceRowView(
+                                place: place,
+                                distanceText: place.distanceText(from: locationService.lastLocation)
+                            )
+                        }
                     }
                 }
                 directoryFooter
@@ -319,6 +422,8 @@ struct DiscoverView: View {
 
             locationBanner
             offlineBanner
+            liveSearchBanner
+            searchThisAreaButton
             ForEach(checkInManager.recoveryArrivals) { arrival in
                 RecoveryCardView(arrival: arrival) {
                     checkInManager.checkInFromRecovery(arrival)
@@ -358,6 +463,68 @@ struct DiscoverView: View {
                 HStack(spacing: 8) {
                     Image(systemName: "wifi.exclamationmark")
                     Text("You are offline. Showing saved shops. Tap to retry.")
+                        .font(.coffeeSecondary.weight(.semibold))
+                }
+                .foregroundStyle(.appText)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+            }
+            .glassPill()
+        }
+    }
+
+    /// Live search status (Sprint 8): a quiet line while searching, and
+    /// an honest one when the live layer could not load. The directory
+    /// stays on screen either way.
+    @ViewBuilder
+    private var liveSearchBanner: some View {
+        if liveSearch.isSearching {
+            HStack(spacing: 8) {
+                ProgressView()
+                    .controlSize(.small)
+                Text("Searching nearby coffee shops...")
+                    .font(.coffeeSecondary.weight(.semibold))
+            }
+            .foregroundStyle(.appText)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .glassPill()
+        } else if liveSearch.lastSearchFailed {
+            HStack(spacing: 8) {
+                Image(systemName: "wifi.exclamationmark")
+                Text("Live search could not load. Showing directory shops.")
+                    .font(.coffeeSecondary.weight(.semibold))
+            }
+            .foregroundStyle(.appText)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .glassPill()
+        }
+    }
+
+    /// True after the map moves about a kilometer from where the last
+    /// nearby search ran, so the button only appears when it helps.
+    private var mapMovedSinceSearch: Bool {
+        guard let lastSearchedCenter else { return true }
+        let searched = CLLocation(latitude: lastSearchedCenter.latitude, longitude: lastSearchedCenter.longitude)
+        let visible = CLLocation(latitude: visibleRegion.center.latitude, longitude: visibleRegion.center.longitude)
+        return searched.distance(from: visible) > 1000
+    }
+
+    @ViewBuilder
+    private var searchThisAreaButton: some View {
+        if mode == .map, mapMovedSinceSearch, !liveSearch.isSearching {
+            Button {
+                let center = CLLocation(
+                    latitude: visibleRegion.center.latitude,
+                    longitude: visibleRegion.center.longitude
+                )
+                lastSearchedCenter = visibleRegion.center
+                liveSearch.refreshNearby(center: center, directory: shops, force: true)
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "magnifyingglass")
+                    Text("Search this area")
                         .font(.coffeeSecondary.weight(.semibold))
                 }
                 .foregroundStyle(.appText)

@@ -41,6 +41,15 @@ final class Shop {
     var isSample: Bool
     /// True for a shop typed in by the user during a manual check in.
     var isUserEntered: Bool
+    /// True for a shop found through live nearby search (Sprint 8) and
+    /// saved by a check in or a Want To Go save. Discovered shops carry
+    /// real name, address, and coordinates from Apple Maps, but no
+    /// verified hours, and are never presented as directory data.
+    var isDiscovered: Bool = false
+    /// Contact details from live search, when Apple Maps provides them.
+    /// Directory rows do not carry these yet, so they stay nil there.
+    var phoneNumber: String?
+    var websiteURL: String?
     var createdAt: Date
     var updatedAt: Date
 
@@ -61,6 +70,9 @@ final class Shop {
         isPublished: Bool = true,
         isSample: Bool = false,
         isUserEntered: Bool = false,
+        isDiscovered: Bool = false,
+        phoneNumber: String? = nil,
+        websiteURL: String? = nil,
         createdAt: Date = Date(),
         updatedAt: Date = Date()
     ) {
@@ -80,6 +92,9 @@ final class Shop {
         self.isPublished = isPublished
         self.isSample = isSample
         self.isUserEntered = isUserEntered
+        self.isDiscovered = isDiscovered
+        self.phoneNumber = phoneNumber
+        self.websiteURL = websiteURL
         self.createdAt = createdAt
         self.updatedAt = updatedAt
     }

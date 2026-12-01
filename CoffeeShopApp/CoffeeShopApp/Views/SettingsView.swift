@@ -237,6 +237,9 @@ struct SettingsView: View {
                     .font(.coffeeSecondary)
                     .foregroundStyle(.closedRed)
             }
+            Text("Nearby search sends the area you are searching to Apple Maps to find coffee shops. Cupmarks never collects or uploads your location trail; arrival prompts are checked on this phone only.")
+                .font(.coffeeSecondary)
+                .foregroundStyle(.appTextSecondary)
         } header: {
             Text("Privacy and Location")
         }

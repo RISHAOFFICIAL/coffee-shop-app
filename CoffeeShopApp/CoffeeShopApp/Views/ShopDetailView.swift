@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UIKit
 
 /// Shop detail (Screen 5): name, address, neighborhood, weekly hours,
 /// independent or chain, tags, a cleared photo where one exists, and the
@@ -111,6 +112,11 @@ struct ShopDetailView: View {
                     .font(.coffeeSecondary.weight(.semibold))
                     .foregroundStyle(.appAccent)
             }
+            if shop.isDiscovered {
+                Text("Found through live search, not verified directory data.")
+                    .font(.coffeeSecondary.weight(.semibold))
+                    .foregroundStyle(.appAccent)
+            }
         }
     }
 
@@ -126,6 +132,20 @@ struct ShopDetailView: View {
                 toggleWantToGo()
             }
             .buttonStyle(SecondaryButtonStyle())
+            if let phoneNumber = shop.phoneNumber, !phoneNumber.isEmpty {
+                Button("Call \(phoneNumber)") {
+                    if let url = URL(string: "tel:\(phoneNumber.filter { $0.isNumber || $0 == "+" })") {
+                        UIApplication.shared.open(url)
+                    }
+                }
+                .buttonStyle(SecondaryButtonStyle())
+            }
+            if let websiteURL = shop.websiteURL, let url = URL(string: websiteURL) {
+                Button("Website") {
+                    UIApplication.shared.open(url)
+                }
+                .buttonStyle(SecondaryButtonStyle())
+            }
         }
     }
 
