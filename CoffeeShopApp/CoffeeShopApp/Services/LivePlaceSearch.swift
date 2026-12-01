@@ -198,10 +198,9 @@ enum LivePlaceSearch {
         request.resultTypes = .pointOfInterest
         request.region = region
         let response = try await MKLocalSearch(request: request).start()
-        let queryKey = normalizedName(trimmed)
         return response.mapItems.compactMap { item in
             guard let place = place(from: item) else { return nil }
-            let nameContainsQuery = !queryKey.isEmpty && normalizedName(place.name).contains(queryKey)
+            let nameContainsQuery = ShopFilter.searchMatches(place.name, query: trimmed)
             guard nameContainsQuery || isCoffeePlace(name: place.name, category: item.pointOfInterestCategory)
             else { return nil }
             return place
@@ -343,11 +342,11 @@ extension LivePlaceSearch {
         _ places: [DiscoveredPlace],
         criteria: ShopFilterCriteria
     ) -> [DiscoveredPlace] {
-        let query = criteria.searchText.trimmingCharacters(in: .whitespaces).lowercased()
+        let query = ShopFilter.squashed(criteria.searchText)
         return places.filter { place in
             if !query.isEmpty {
-                let nameMatches = place.name.lowercased().contains(query)
-                let neighborhoodMatches = place.neighborhood.lowercased().contains(query)
+                let nameMatches = ShopFilter.searchMatches(place.name, query: criteria.searchText)
+                let neighborhoodMatches = ShopFilter.searchMatches(place.neighborhood, query: criteria.searchText)
                 guard nameMatches || neighborhoodMatches else { return false }
             }
             if criteria.openNowOnly {

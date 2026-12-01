@@ -86,6 +86,23 @@ struct ShopFilterTests {
         #expect(results.count == 2)
     }
 
+    @Test func searchForgivesHyphensAndSpacing() {
+        // Risha, Dec 1, 2026: typing "brewtiful" must find the shop
+        // listed publicly as "Detroit Brew-ti-ful Coffee House".
+        let shop = Self.makeShop(
+            name: "Detroit Brew-ti-ful Coffee House",
+            neighborhood: "Weatherby",
+            kind: .independent,
+            hours: Self.openAllDay
+        )
+        for query in ["brewtiful", "brew ti ful", "Brew-Ti-Ful", "detroitbrewtiful"] {
+            let results = ShopFilter.apply([shop], criteria: ShopFilterCriteria(searchText: query))
+            #expect(results.count == 1, "query \(query) should match")
+        }
+        let miss = ShopFilter.apply([shop], criteria: ShopFilterCriteria(searchText: "starbucks"))
+        #expect(miss.isEmpty)
+    }
+
     @Test func openNowHidesClosedShops() {
         // Wednesday Nov 18, 3 pm: Morning Cup closed at noon.
         let results = ShopFilter.apply(

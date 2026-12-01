@@ -32,6 +32,23 @@ struct ShopFilterCriteria: Equatable {
 }
 
 enum ShopFilter {
+    /// Lowercase letters and numbers only: "Detroit Brew-ti-ful Coffee
+    /// House" becomes "detroitbrewtifulcoffeehouse", so a search for
+    /// "brewtiful" finds it however the name is punctuated (Risha,
+    /// Dec 1, 2026: search must forgive hyphens and spacing).
+    static func squashed(_ text: String) -> String {
+        text.lowercased().filter { $0.isLetter || $0.isNumber }
+    }
+
+    /// True when a typed query matches a name or neighborhood, forgiving
+    /// hyphens, spaces, and punctuation on both sides. An empty query
+    /// matches everything.
+    static func searchMatches(_ text: String, query: String) -> Bool {
+        let squashedQuery = squashed(query)
+        guard !squashedQuery.isEmpty else { return true }
+        return squashed(text).contains(squashedQuery)
+    }
+
     /// Applies search, Open Now, Independent Only, and neighborhood to one
     /// array, then sorts local first: independent shops before chains, then
     /// by distance when a location is known, otherwise by neighborhood and
@@ -42,11 +59,11 @@ enum ShopFilter {
         now: Date = Date(),
         userLocation: CLLocation? = nil
     ) -> [Shop] {
-        let query = criteria.searchText.trimmingCharacters(in: .whitespaces).lowercased()
+        let query = squashed(criteria.searchText)
         let filtered = shops.filter { shop in
             if !query.isEmpty {
-                let nameMatches = shop.name.lowercased().contains(query)
-                let neighborhoodMatches = shop.neighborhood.lowercased().contains(query)
+                let nameMatches = searchMatches(shop.name, query: criteria.searchText)
+                let neighborhoodMatches = searchMatches(shop.neighborhood, query: criteria.searchText)
                 guard nameMatches || neighborhoodMatches else { return false }
             }
             if criteria.openNowOnly {

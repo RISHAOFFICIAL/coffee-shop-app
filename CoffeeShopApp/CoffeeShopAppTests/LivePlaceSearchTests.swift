@@ -167,6 +167,28 @@ struct LivePlaceSearchTests {
         #expect(LivePlaceSearch.filterDiscovered([place], criteria: criteria).count == 1)
     }
 
+    // MARK: - Hyphen and spacing forgiveness (Risha, Dec 1, 2026)
+
+    @Test func searchMatchesForgivesHyphensAndSpacing() {
+        // The shop is listed publicly with hyphens; the user types it joined.
+        #expect(ShopFilter.searchMatches("Detroit Brew-ti-ful Coffee House", query: "brewtiful"))
+        #expect(ShopFilter.searchMatches("Detroit Brew-ti-ful Coffee House", query: "brew ti ful"))
+        #expect(ShopFilter.searchMatches("Detroit Brew-ti-ful Coffee House", query: "Brew-Ti-Ful"))
+        #expect(ShopFilter.searchMatches("Detroit Brew-ti-ful Coffee House", query: "detroitbrewtiful"))
+        #expect(ShopFilter.searchMatches("Brewtiful", query: "brew-ti-ful"))
+        #expect(!ShopFilter.searchMatches("Detroit Brew-ti-ful Coffee House", query: "starbucks"))
+        #expect(ShopFilter.searchMatches("Anything", query: ""))
+    }
+
+    @Test func filterDiscoveredFindsHyphenatedPlaceByJoinedQuery() {
+        let place = makePlace(name: "Detroit Brew-ti-ful Coffee House", neighborhood: "Weatherby")
+        var criteria = ShopFilterCriteria()
+        criteria.searchText = "brewtiful"
+        #expect(LivePlaceSearch.filterDiscovered([place], criteria: criteria).count == 1)
+        criteria.searchText = "brew ti ful"
+        #expect(LivePlaceSearch.filterDiscovered([place], criteria: criteria).count == 1)
+    }
+
     // MARK: - Materialization
 
     @Test func makeShopCarriesHonestFields() {
