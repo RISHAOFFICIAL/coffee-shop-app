@@ -3657,50 +3657,6 @@
    "photo_url": null,
    "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/14132610048 (ODbL)",
    "tags": []
-  },
-  {
-   "address": "20438 Plymouth Rd, Detroit, MI 48228",
-   "hours": {
-    "fri": {
-     "close": "18:00",
-     "open": "07:00"
-    },
-    "mon": {
-     "close": "18:00",
-     "open": "07:00"
-    },
-    "sat": {
-     "close": "18:00",
-     "open": "08:00"
-    },
-    "sun": null,
-    "thu": {
-     "close": "18:00",
-     "open": "07:00"
-    },
-    "tue": {
-     "close": "18:00",
-     "open": "07:00"
-    },
-    "wed": {
-     "close": "18:00",
-     "open": "07:00"
-    }
-   },
-   "id": "51276ce5-6da1-5e4c-99b4-071240eb8f59",
-   "is_published": true,
-   "kind": "independent",
-   "last_verified_date": "2026-12-01",
-   "latitude": 42.372056,
-   "longitude": -83.240828,
-   "name": "Detroit Brew-ti-ful Coffee House",
-   "neighborhood": "Weatherby",
-   "photo_rights": null,
-   "photo_url": null,
-   "source": "detroitbrewtifulcoffeehouse.com listing, restaurantji, shopcoffee; verified Dec 1, 2026 (Risha on site)",
-   "tags": [
-    "wifi"
-   ]
   }
  ]
 }
