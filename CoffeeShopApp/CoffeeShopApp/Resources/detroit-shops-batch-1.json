@@ -751,7 +751,7 @@
     }
    },
    "id": "4995adf1-b4cc-59f0-ac8c-a16745daf468",
-   "is_published": false,
+   "is_published": true,
    "kind": "independent",
    "last_verified_date": "2026-12-04",
    "latitude": 42.3354104,
@@ -796,7 +796,7 @@
     }
    },
    "id": "21cf5bbd-b797-5227-b746-f84641fff13a",
-   "is_published": false,
+   "is_published": true,
    "kind": "independent",
    "last_verified_date": "2026-12-04",
    "latitude": 42.3327374,
@@ -1326,7 +1326,7 @@
     }
    },
    "id": "ccaa84c8-ab4f-55b3-b255-6f1876d3010d",
-   "is_published": false,
+   "is_published": true,
    "kind": "independent",
    "last_verified_date": "2026-12-04",
    "latitude": 42.3535074,
@@ -2187,7 +2187,7 @@
     }
    },
    "id": "855412a7-16a6-5531-ad95-ff42fb296163",
-   "is_published": false,
+   "is_published": true,
    "kind": "independent",
    "last_verified_date": "2026-12-04",
    "latitude": 42.33166,
@@ -3228,7 +3228,7 @@
     }
    },
    "id": "441ca1ed-0555-556f-a160-84eb73d48385",
-   "is_published": false,
+   "is_published": true,
    "kind": "independent",
    "last_verified_date": "2026-12-04",
    "latitude": 42.339892,
@@ -3273,7 +3273,7 @@
     }
    },
    "id": "a90641f6-5f99-595f-8eb0-84ba97f8ab07",
-   "is_published": false,
+   "is_published": true,
    "kind": "independent",
    "last_verified_date": "2026-12-04",
    "latitude": 42.4608299,
