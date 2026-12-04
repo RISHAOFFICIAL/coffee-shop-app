@@ -80,6 +80,7 @@
 		700000000000000000000073 /* LivePlaceSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 600000000000000000000073 /* LivePlaceSearch.swift */; };
 		700000000000000000000074 /* DiscoveredPlaceViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 600000000000000000000074 /* DiscoveredPlaceViews.swift */; };
 		700000000000000000000075 /* LivePlaceSearchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 600000000000000000000075 /* LivePlaceSearchTests.swift */; };
+		700000000000000000000076 /* ArrivalPromptTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 600000000000000000000076 /* ArrivalPromptTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -169,6 +170,7 @@
 		600000000000000000000073 /* LivePlaceSearch.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LivePlaceSearch.swift; sourceTree = "<group>"; };
 		600000000000000000000074 /* DiscoveredPlaceViews.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DiscoveredPlaceViews.swift; sourceTree = "<group>"; };
 		600000000000000000000075 /* LivePlaceSearchTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LivePlaceSearchTests.swift; sourceTree = "<group>"; };
+		600000000000000000000076 /* ArrivalPromptTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ArrivalPromptTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -243,6 +245,7 @@
 				600000000000000000000070 /* SupabaseSyncClientTests.swift */,
 				600000000000000000000072 /* HardeningTests.swift */,
 				600000000000000000000075 /* LivePlaceSearchTests.swift */,
+				600000000000000000000076 /* ArrivalPromptTests.swift */,
 			);
 			path = CoffeeShopAppTests;
 			sourceTree = "<group>";
@@ -521,6 +524,7 @@
 				700000000000000000000070 /* SupabaseSyncClientTests.swift in Sources */,
 				700000000000000000000072 /* HardeningTests.swift in Sources */,
 				700000000000000000000075 /* LivePlaceSearchTests.swift in Sources */,
+				700000000000000000000076 /* ArrivalPromptTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

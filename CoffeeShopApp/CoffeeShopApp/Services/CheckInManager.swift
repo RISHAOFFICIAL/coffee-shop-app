@@ -17,11 +17,27 @@ struct PendingArrival: Identifiable, Equatable {
 /// is delivered only if the user is still inside the region when it
 /// completes, and an exit cancels it. The visit always saves to SwiftData
 /// before any jogger is offered (Flow C step 3).
+///
+/// Dec 4, 2026 field test (Risha's phone, build 1): driving past Madcap
+/// Coffee fired a prompt. iOS delivered the region exit too late to
+/// cancel the scheduled notification. Two guards now cover that: every
+/// location update cancels a scheduled prompt once the user is clearly
+/// gone, and delivery itself requires a fresh fix that still puts the
+/// user at the shop. A wrong prompt is worse than none.
 @MainActor
 final class CheckInManager: ObservableObject {
     /// The brief stay rule: a prompt fires only after this long inside a
     /// shop region, so walking past a shop never prompts.
     static let briefStaySeconds: TimeInterval = 300
+    /// A prompt may only be delivered on a location fix this fresh, so a
+    /// stale fix from an earlier stop never prompts.
+    static let promptLocationMaxAge: TimeInterval = 120
+    /// Delivery requires the user to still be at the shop: the region
+    /// plus a small margin for GPS drift.
+    static let promptDeliveryRadius: CLLocationDistance = 150
+    /// A scheduled prompt is cancelled once the user is clearly gone,
+    /// even if iOS has not delivered the region exit yet.
+    static let promptCancelRadius: CLLocationDistance = 300
 
     /// The in app prompt, shown as a sheet when set.
     @Published var pendingPrompt: PendingArrival?
@@ -46,6 +62,12 @@ final class CheckInManager: ObservableObject {
     @Published var deletedVisit: DeletedVisitSnapshot?
     /// The Undo window timer. Cancelled on Undo or on a new delete.
     private var deleteExpiryTask: Task<Void, Never>?
+    /// Shops with an arrival prompt scheduled and waiting out the brief
+    /// stay check. Location updates sweep this set: clearly gone means
+    /// cancelled, exit event or not.
+    private var scheduledPromptShopIDs: Set<UUID> = []
+    /// A prompt waiting on one fresh location fix before it may deliver.
+    private var awaitingFreshLocationShopID: UUID?
     /// Observes remote settings changes from sync, so a prompts flip
     /// on another device starts or stops monitoring here.
     private var settingsChangedObserver: NSObjectProtocol?
@@ -76,7 +98,7 @@ final class CheckInManager: ObservableObject {
             Task { @MainActor in self?.handleRegionExit(shopID) }
         }
         locationService.onSignificantMove = { [weak self] in
-            Task { @MainActor in self?.refreshMonitoredRegions() }
+            Task { @MainActor in self?.handleLocationUpdate() }
         }
         notificationService.onForegroundPrompt = { [weak self] shopID in
             Task { @MainActor in self?.deliverPrompt(for: shopID) }
@@ -113,6 +135,23 @@ final class CheckInManager: ObservableObject {
 
     // MARK: - Region events
 
+    /// Pure delivery decision, split out for tests. A prompt may only
+    /// show on a fresh fix that still puts the user at the shop. No
+    /// fix, a stale fix, or a far fix all mean no prompt: a wrong
+    /// prompt is worse than none.
+    static func shouldDeliverPrompt(distance: Double?, locationAge: TimeInterval?) -> Bool {
+        guard let distance, let locationAge else { return false }
+        return locationAge <= promptLocationMaxAge && distance <= promptDeliveryRadius
+    }
+
+    /// Pure cancellation decision, split out for tests. A scheduled
+    /// prompt is cancelled once the user is clearly gone, without
+    /// waiting for iOS to deliver the region exit.
+    static func shouldCancelScheduledPrompt(distance: Double?) -> Bool {
+        guard let distance else { return false }
+        return distance > promptCancelRadius
+    }
+
     private func handleRegionEntry(_ shopID: UUID) {
         guard promptsEnabled, let shop = fetchShop(id: shopID), !shop.isSample, shop.isPublished else { return }
         // Never prompt twice for the same day: an existing visit or a
@@ -120,23 +159,58 @@ final class CheckInManager: ObservableObject {
         if visitStore.existingVisit(shopID: shopID, on: Date()) != nil { return }
         if recoveryArrivals.contains(where: { $0.shopID == shopID }) { return }
         notificationService.scheduleArrivalPrompt(for: shop, after: Self.briefStaySeconds)
+        scheduledPromptShopIDs.insert(shopID)
     }
 
     private func handleRegionExit(_ shopID: UUID) {
         // Leaving cancels the pending prompt: the no drive by rule.
         notificationService.cancelArrivalPrompt(for: shopID)
+        scheduledPromptShopIDs.remove(shopID)
     }
 
-    /// Delivers the prompt when the brief stay check completes. The
-    /// foreground path double checks the user is still near the shop; the
-    /// background notification path relies on the exit cancellation above.
-    private func deliverPrompt(for shopID: UUID) {
+    /// Every location update (including background significant changes):
+    /// cancel scheduled prompts for shops the user has clearly left,
+    /// retry a delivery that was waiting on a fresh fix, then refresh
+    /// the monitored set. The sweep is what stops a drive by prompt
+    /// when iOS delivers the region exit late.
+    private func handleLocationUpdate() {
+        if let location = locationService.lastLocation {
+            for shopID in Array(scheduledPromptShopIDs) {
+                guard let shop = fetchShop(id: shopID) else {
+                    scheduledPromptShopIDs.remove(shopID)
+                    continue
+                }
+                if Self.shouldCancelScheduledPrompt(distance: shop.distance(from: location)) {
+                    notificationService.cancelArrivalPrompt(for: shopID)
+                    scheduledPromptShopIDs.remove(shopID)
+                }
+            }
+        }
+        if let awaiting = awaitingFreshLocationShopID {
+            awaitingFreshLocationShopID = nil
+            deliverPrompt(for: awaiting, isRetry: true)
+        }
+        refreshMonitoredRegions()
+    }
+
+    /// Delivers the prompt when the brief stay check completes. Delivery
+    /// requires a fresh fix that still puts the user at the shop; a
+    /// stale or missing fix requests one fresh fix and retries once,
+    /// and a fresh far fix drops the prompt silently.
+    private func deliverPrompt(for shopID: UUID, isRetry: Bool = false) {
+        scheduledPromptShopIDs.remove(shopID)
         guard promptsEnabled, let shop = fetchShop(id: shopID), !shop.isSample, shop.isPublished else { return }
         if visitStore.existingVisit(shopID: shopID, on: Date()) != nil { return }
         if recoveryArrivals.contains(where: { $0.shopID == shopID }) { return }
-        if let location = locationService.lastLocation,
-           let distance = shop.distance(from: location),
-           distance > LocationService.regionRadius * 3 {
+        let location = locationService.lastLocation
+        let distance = location.flatMap { shop.distance(from: $0) }
+        let locationAge = location.map { Date().timeIntervalSince($0.timestamp) }
+        guard Self.shouldDeliverPrompt(distance: distance, locationAge: locationAge) else {
+            let fixIsStaleOrMissing = locationAge.map { $0 > Self.promptLocationMaxAge } ?? true
+            if fixIsStaleOrMissing, !isRetry {
+                awaitingFreshLocationShopID = shopID
+                locationService.requestOneShotLocation()
+            }
             return
         }
         pendingPrompt = PendingArrival(
@@ -256,11 +330,13 @@ final class CheckInManager: ObservableObject {
     // MARK: - Notification actions
 
     private func checkInFromNotification(shopID: UUID) {
+        scheduledPromptShopIDs.remove(shopID)
         guard let shop = fetchShop(id: shopID) else { return }
         save(shop: shop, source: .automatic)
     }
 
     private func dismissFromNotification(shopID: UUID) {
+        scheduledPromptShopIDs.remove(shopID)
         guard let shop = fetchShop(id: shopID) else { return }
         visitStore.recordDismissal(shop: shop)
         refreshRecovery()
@@ -406,6 +482,8 @@ final class CheckInManager: ObservableObject {
         } else {
             locationService.stopAllMonitoring()
             notificationService.cancelAllArrivalPrompts()
+            scheduledPromptShopIDs = []
+            awaitingFreshLocationShopID = nil
             pendingPrompt = nil
         }
     }
@@ -495,6 +573,8 @@ final class CheckInManager: ObservableObject {
         } else {
             locationService.stopAllMonitoring()
             notificationService.cancelAllArrivalPrompts()
+            scheduledPromptShopIDs = []
+            awaitingFreshLocationShopID = nil
             pendingPrompt = nil
         }
     }
