@@ -3092,35 +3092,93 @@
    ]
   },
   {
-   "address": "Detroit, MI",
-   "hours": {},
+   "address": "2761 E Jefferson Ave Ste C, Detroit, MI 48207",
+   "hours": {
+    "fri": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "17:00",
+     "open": "08:00"
+    },
+    "sun": {
+     "close": "14:00",
+     "open": "09:00"
+    },
+    "thu": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "17:00",
+     "open": "07:00"
+    }
+   },
    "id": "441ca1ed-0555-556f-a160-84eb73d48385",
    "is_published": false,
    "kind": "independent",
-   "last_verified_date": "2026-12-01",
+   "last_verified_date": "2026-12-04",
    "latitude": 42.339892,
    "longitude": -83.0201797,
-   "name": "The Red Hook",
+   "name": "The Red Hook - Greenway",
    "neighborhood": "Detroit",
    "photo_rights": null,
    "photo_url": null,
-   "source": "OpenStreetMap candidate node/9681172505, not yet verified",
+   "source": "Verified against official site theredhookcoffee.com and live listings 2026-12-04; OpenStreetMap node/9681172505 (ODbL)",
    "tags": []
   },
   {
    "address": "220 West 9 Mile Road, Ferndale, MI 48220",
-   "hours": {},
+   "hours": {
+    "fri": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "mon": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "sat": {
+     "close": "17:00",
+     "open": "08:00"
+    },
+    "sun": {
+     "close": "15:00",
+     "open": "09:00"
+    },
+    "thu": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "tue": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "wed": {
+     "close": "17:00",
+     "open": "07:00"
+    }
+   },
    "id": "a90641f6-5f99-595f-8eb0-84ba97f8ab07",
    "is_published": false,
    "kind": "independent",
-   "last_verified_date": "2026-12-01",
+   "last_verified_date": "2026-12-04",
    "latitude": 42.4608299,
    "longitude": -83.1367365,
-   "name": "The Red Hook",
+   "name": "The Red Hook - Ferndale",
    "neighborhood": "Ferndale",
    "photo_rights": null,
    "photo_url": null,
-   "source": "OpenStreetMap candidate way/668015265, not yet verified",
+   "source": "Verified against official site theredhookcoffee.com and live listings 2026-12-04; OpenStreetMap way/668015265 (ODbL)",
    "tags": []
   },
   {
