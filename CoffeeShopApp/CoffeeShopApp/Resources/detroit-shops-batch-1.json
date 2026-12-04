@@ -606,19 +606,19 @@
    ]
   },
   {
-   "address": "19180 Grand River Avenue, Detroit, MI 48219",
+   "address": "19180 Grand River Avenue, Detroit, MI 48223",
    "hours": {},
    "id": "ea6774f8-b53a-5099-87cc-f04b87d0fc69",
    "is_published": false,
    "kind": "independent",
-   "last_verified_date": "2026-12-01",
+   "last_verified_date": "2026-12-04",
    "latitude": 42.4057657,
    "longitude": -83.2301329,
    "name": "Always Brewing Detroit",
    "neighborhood": "Detroit",
    "photo_rights": null,
    "photo_url": null,
-   "source": "OpenStreetMap candidate node/3353358716, not yet verified",
+   "source": "Permanently closed (sold and renamed Town Hall Caffe about 2017; space later Public Square, then Rosa, which left June 2026). Checked 2026-12-04; do not publish; OpenStreetMap node/3353358716 (ODbL)",
    "tags": [
     "wifi"
    ]
@@ -719,35 +719,93 @@
    "tags": []
   },
   {
-   "address": "541 Monroe Street, Detroit, MI 48224",
-   "hours": {},
+   "address": "541 Monroe Street, Detroit, MI 48226",
+   "hours": {
+    "fri": {
+     "close": "23:00",
+     "open": "08:00"
+    },
+    "mon": {
+     "close": "22:00",
+     "open": "08:00"
+    },
+    "sat": {
+     "close": "23:00",
+     "open": "08:00"
+    },
+    "sun": {
+     "close": "22:00",
+     "open": "08:00"
+    },
+    "thu": {
+     "close": "22:00",
+     "open": "08:00"
+    },
+    "tue": {
+     "close": "22:00",
+     "open": "08:00"
+    },
+    "wed": {
+     "close": "22:00",
+     "open": "08:00"
+    }
+   },
    "id": "4995adf1-b4cc-59f0-ac8c-a16745daf468",
    "is_published": false,
    "kind": "independent",
-   "last_verified_date": "2026-12-01",
+   "last_verified_date": "2026-12-04",
    "latitude": 42.3354104,
    "longitude": -83.0419647,
    "name": "Astoria Pastry Shop",
-   "neighborhood": "Detroit",
+   "neighborhood": "Greektown",
    "photo_rights": null,
    "photo_url": null,
-   "source": "OpenStreetMap candidate way/201798925, not yet verified",
+   "source": "Verified against official site astoriapastryshop.com and live listings 2026-12-04; OpenStreetMap way/201798925 (ODbL)",
    "tags": []
   },
   {
-   "address": "1075 Woodward Avenue, Detroit, MI 48226",
-   "hours": {},
+   "address": "1049 Woodward Avenue, Detroit, MI 48226",
+   "hours": {
+    "fri": {
+     "close": "15:00",
+     "open": "08:00"
+    },
+    "mon": {
+     "close": "15:00",
+     "open": "08:00"
+    },
+    "sat": {
+     "close": "15:00",
+     "open": "08:00"
+    },
+    "sun": {
+     "close": "15:00",
+     "open": "08:00"
+    },
+    "thu": {
+     "close": "15:00",
+     "open": "08:00"
+    },
+    "tue": {
+     "close": "15:00",
+     "open": "08:00"
+    },
+    "wed": {
+     "close": "15:00",
+     "open": "08:00"
+    }
+   },
    "id": "21cf5bbd-b797-5227-b746-f84641fff13a",
    "is_published": false,
    "kind": "independent",
-   "last_verified_date": "2026-12-01",
+   "last_verified_date": "2026-12-04",
    "latitude": 42.3327374,
    "longitude": -83.0479722,
    "name": "Avalon Bakery",
-   "neighborhood": "Detroit",
+   "neighborhood": "Downtown",
    "photo_rights": null,
    "photo_url": null,
-   "source": "OpenStreetMap candidate node/5948850128, not yet verified",
+   "source": "Verified against official site avalonbakeryandcafe.com FAQ and live listings 2026-12-04; Fri/Sat close 3 PM per FAQ and listings (homepage widget says 6 PM, unconfirmed); OpenStreetMap node/5948850128 (ODbL)",
    "tags": [
     "outdoor seating"
    ]
@@ -1245,18 +1303,39 @@
   },
   {
    "address": "4620 Cass Avenue, Detroit, MI 48201",
-   "hours": {},
+   "hours": {
+    "fri": {
+     "close": "15:00",
+     "open": "10:00"
+    },
+    "mon": {
+     "close": "15:00",
+     "open": "10:00"
+    },
+    "thu": {
+     "close": "15:00",
+     "open": "10:00"
+    },
+    "tue": {
+     "close": "15:00",
+     "open": "10:00"
+    },
+    "wed": {
+     "close": "15:00",
+     "open": "10:00"
+    }
+   },
    "id": "ccaa84c8-ab4f-55b3-b255-6f1876d3010d",
    "is_published": false,
    "kind": "independent",
-   "last_verified_date": "2026-12-01",
+   "last_verified_date": "2026-12-04",
    "latitude": 42.3535074,
    "longitude": -83.0648632,
    "name": "Cass Cafe",
-   "neighborhood": "Detroit",
+   "neighborhood": "Midtown",
    "photo_rights": null,
    "photo_url": null,
-   "source": "OpenStreetMap candidate way/826275865, not yet verified",
+   "source": "Reopened Nov 6, 2026; verified against official site casscafe.com and Detroit Free Press 2026-12-04; weekends closed for now, hours may expand; OpenStreetMap way/826275865 (ODbL)",
    "tags": []
   },
   {
@@ -1344,14 +1423,14 @@
    "id": "871b78a1-257e-5261-83f9-f3772a5c4046",
    "is_published": false,
    "kind": "independent",
-   "last_verified_date": "2026-12-01",
+   "last_verified_date": "2026-12-04",
    "latitude": 42.3293019,
    "longitude": -83.0482787,
    "name": "Coffee Down Under",
    "neighborhood": "Detroit",
    "photo_rights": null,
    "photo_url": null,
-   "source": "OpenStreetMap candidate node/9537266081, not yet verified",
+   "source": "Closed March 15, 2025 (Daily Detroit Mar 12, 2025; shop farewell post). Space now Streetside @ Shelby Fri/Sat evenings. Checked 2026-12-04; do not publish as Coffee Down Under; OpenStreetMap node/9537266081 (ODbL)",
    "tags": []
   },
   {
@@ -1734,14 +1813,14 @@
    "id": "e4699ffd-2170-5fe3-b0da-c66c1316e60b",
    "is_published": false,
    "kind": "independent",
-   "last_verified_date": "2026-12-01",
+   "last_verified_date": "2026-12-04",
    "latitude": 42.3814276,
    "longitude": -83.1255962,
    "name": "Eleos Coffee",
    "neighborhood": "Detroit",
    "photo_rights": null,
    "photo_url": null,
-   "source": "OpenStreetMap candidate node/11793261326, not yet verified",
+   "source": "No longer Eleos: address now In Harmony Cafe Sweets & More (active Dec 2026, inharmonycafesweets.com); closing time conflicts (4 PM vs 6 PM), call (586) 307-6450 to confirm. Checked 2026-12-04; held; OpenStreetMap node/11793261326 (ODbL)",
    "tags": [
     "coffee",
     "sandwich"
@@ -2080,19 +2159,44 @@
    "tags": []
   },
   {
-   "address": "2000 Michigan Avenue, Detroit, MI 48216",
-   "hours": {},
+   "address": "2000 Michigan Avenue, 2nd Floor, Detroit, MI 48216",
+   "hours": {
+    "fri": {
+     "close": "15:00",
+     "open": "07:30"
+    },
+    "sat": {
+     "close": "16:00",
+     "open": "09:00"
+    },
+    "sun": {
+     "close": "16:00",
+     "open": "09:00"
+    },
+    "thu": {
+     "close": "15:00",
+     "open": "07:30"
+    },
+    "tue": {
+     "close": "15:00",
+     "open": "07:30"
+    },
+    "wed": {
+     "close": "15:00",
+     "open": "07:30"
+    }
+   },
    "id": "855412a7-16a6-5531-ad95-ff42fb296163",
    "is_published": false,
    "kind": "independent",
-   "last_verified_date": "2026-12-01",
+   "last_verified_date": "2026-12-04",
    "latitude": 42.33166,
    "longitude": -83.0736829,
    "name": "Lucky Detroit",
-   "neighborhood": "Detroit",
+   "neighborhood": "Corktown",
    "photo_rights": null,
    "photo_url": null,
-   "source": "OpenStreetMap candidate node/7089744848, not yet verified",
+   "source": "Verified against official site luckydetroit.com and live listings 2026-12-04; OpenStreetMap node/7089744848 (ODbL)",
    "tags": []
   },
   {
@@ -2153,14 +2257,14 @@
    "id": "747a99b5-981f-5abb-a39c-632277229542",
    "is_published": false,
    "kind": "independent",
-   "last_verified_date": "2026-12-01",
+   "last_verified_date": "2026-12-04",
    "latitude": 42.3523174,
    "longitude": -83.0441586,
    "name": "Milano Bakery & Cafe",
    "neighborhood": "Detroit",
    "photo_rights": null,
    "photo_url": null,
-   "source": "OpenStreetMap candidate node/4679409789, not yet verified",
+   "source": "Possibly closed since 2023 renovation (dead website, no reviews since 2023, conflicting hours). Checked 2026-12-04; held pending a call to (313) 833-3500; OpenStreetMap node/4679409789 (ODbL)",
    "tags": []
   },
   {
@@ -3216,14 +3320,14 @@
    "id": "2f02f1a5-374b-5099-8520-c57cf8df46df",
    "is_published": true,
    "kind": "independent",
-   "last_verified_date": "2026-12-01",
+   "last_verified_date": "2026-12-04",
    "latitude": 42.350341867639,
    "longitude": -83.060175779509,
    "name": "The Red Hook - Midtown",
    "neighborhood": "Detroit",
    "photo_rights": null,
    "photo_url": null,
-   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); OpenStreetMap node/3633669166 (ODbL)",
+   "source": "Verified against live listing 2026-12-01 (Detroit coffee seed package); rechecked 2026-12-04: active in live listings with matching hours, not listed on official site; OpenStreetMap node/3633669166 (ODbL)",
    "tags": [
     "wifi"
    ]
