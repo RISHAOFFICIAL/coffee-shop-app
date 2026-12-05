@@ -2899,18 +2899,47 @@
   },
   {
    "address": "23005 Outer Drive, Allen Park, MI 48101",
-   "hours": {},
+   "hours": {
+    "fri": {
+     "close": "21:00",
+     "open": "05:00"
+    },
+    "mon": {
+     "close": "21:00",
+     "open": "05:00"
+    },
+    "sat": {
+     "close": "21:00",
+     "open": "05:00"
+    },
+    "sun": {
+     "close": "21:00",
+     "open": "05:00"
+    },
+    "thu": {
+     "close": "21:00",
+     "open": "05:00"
+    },
+    "tue": {
+     "close": "21:00",
+     "open": "05:00"
+    },
+    "wed": {
+     "close": "21:00",
+     "open": "05:00"
+    }
+   },
    "id": "74a0b3ed-56c9-573c-a666-b5ef69c0d35a",
    "is_published": false,
    "kind": "chain",
-   "last_verified_date": "2026-12-01",
+   "last_verified_date": "2026-12-05",
    "latitude": 42.2782993,
    "longitude": -83.2155177,
    "name": "Starbucks",
    "neighborhood": "Allen Park",
    "photo_rights": null,
    "photo_url": null,
-   "source": "OpenStreetMap candidate node/8236542171, not yet verified",
+   "source": "starbucks.com store page (store 8484), verified 2026-12-05",
    "tags": []
   },
   {
@@ -2919,94 +2948,239 @@
    "id": "377a8984-b854-5b6f-bb37-39645ae38bf9",
    "is_published": false,
    "kind": "chain",
-   "last_verified_date": "2026-12-01",
+   "last_verified_date": "2026-12-05",
    "latitude": 42.3238243,
    "longitude": -83.1688722,
    "name": "Starbucks",
    "neighborhood": "Dearborn",
    "photo_rights": null,
    "photo_url": null,
-   "source": "OpenStreetMap candidate node/6815019645, not yet verified",
+   "source": "HELD: permanently closed ~Aug/Sep 2025 (starbucks.com store 8355; news.rakwa.com 2025-09-04). Do not publish.",
    "tags": []
   },
   {
    "address": "22155 Michigan Avenue, Dearborn, MI 48124",
-   "hours": {},
+   "hours": {
+    "fri": {
+     "close": "21:00",
+     "open": "05:00"
+    },
+    "mon": {
+     "close": "21:00",
+     "open": "05:00"
+    },
+    "sat": {
+     "close": "21:00",
+     "open": "05:00"
+    },
+    "sun": {
+     "close": "21:00",
+     "open": "05:00"
+    },
+    "thu": {
+     "close": "21:00",
+     "open": "05:00"
+    },
+    "tue": {
+     "close": "21:00",
+     "open": "05:00"
+    },
+    "wed": {
+     "close": "21:00",
+     "open": "05:00"
+    }
+   },
    "id": "0cc156ef-a388-584f-9134-98a5636d0927",
    "is_published": false,
    "kind": "chain",
-   "last_verified_date": "2026-12-01",
+   "last_verified_date": "2026-12-05",
    "latitude": 42.3051528,
    "longitude": -83.2469201,
    "name": "Starbucks",
    "neighborhood": "Dearborn",
    "photo_rights": null,
    "photo_url": null,
-   "source": "OpenStreetMap candidate node/1502463184, not yet verified",
+   "source": "starbucks.com store page + Restaurantji agree, verified 2026-12-05",
    "tags": []
   },
   {
    "address": "1114 Washington Boulevard, Detroit, MI 48226",
-   "hours": {},
+   "hours": {
+    "fri": {
+     "close": "16:00",
+     "open": "06:00"
+    },
+    "mon": {
+     "close": "16:00",
+     "open": "06:00"
+    },
+    "sat": {
+     "close": "16:00",
+     "open": "07:00"
+    },
+    "sun": {
+     "close": "16:00",
+     "open": "07:00"
+    },
+    "thu": {
+     "close": "16:00",
+     "open": "06:00"
+    },
+    "tue": {
+     "close": "16:00",
+     "open": "06:00"
+    },
+    "wed": {
+     "close": "16:00",
+     "open": "06:00"
+    }
+   },
    "id": "28e0d5b7-9561-55f6-8a7a-befd4dec8601",
    "is_published": false,
    "kind": "chain",
-   "last_verified_date": "2026-12-01",
+   "last_verified_date": "2026-12-05",
    "latitude": 42.3318519,
    "longitude": -83.0505623,
    "name": "Starbucks",
    "neighborhood": "Detroit",
    "photo_rights": null,
    "photo_url": null,
-   "source": "OpenStreetMap candidate node/9353565134, not yet verified",
+   "source": "starbucks.com (Starbucks Reserve Cafe, Westin Book Cadillac lobby) + Marriott, verified 2026-12-05",
    "tags": []
   },
   {
    "address": "1327 8 Mile Road West, Detroit, MI 48203",
-   "hours": {},
+   "hours": {
+    "fri": {
+     "close": "21:00",
+     "open": "04:30"
+    },
+    "mon": {
+     "close": "21:00",
+     "open": "04:30"
+    },
+    "sat": {
+     "close": "21:00",
+     "open": "05:00"
+    },
+    "sun": {
+     "close": "21:00",
+     "open": "05:00"
+    },
+    "thu": {
+     "close": "21:00",
+     "open": "04:30"
+    },
+    "tue": {
+     "close": "21:00",
+     "open": "04:30"
+    },
+    "wed": {
+     "close": "21:00",
+     "open": "04:30"
+    }
+   },
    "id": "69628ebf-0668-574f-8f5e-ed8709f04093",
    "is_published": false,
    "kind": "chain",
-   "last_verified_date": "2026-12-01",
+   "last_verified_date": "2026-12-05",
    "latitude": 42.4460627,
    "longitude": -83.1207135,
    "name": "Starbucks",
    "neighborhood": "Detroit",
    "photo_rights": null,
    "photo_url": null,
-   "source": "OpenStreetMap candidate node/8847040001, not yet verified",
+   "source": "starbucks.com store page (Woodward and 8 Mile), verified 2026-12-05",
    "tags": []
   },
   {
    "address": "18051 Mack Avenue, Detroit, MI 48224",
-   "hours": {},
+   "hours": {
+    "fri": {
+     "close": "20:00",
+     "open": "05:00"
+    },
+    "mon": {
+     "close": "20:00",
+     "open": "05:00"
+    },
+    "sat": {
+     "close": "20:00",
+     "open": "05:00"
+    },
+    "sun": {
+     "close": "20:00",
+     "open": "05:00"
+    },
+    "thu": {
+     "close": "20:00",
+     "open": "05:00"
+    },
+    "tue": {
+     "close": "20:00",
+     "open": "05:00"
+    },
+    "wed": {
+     "close": "20:00",
+     "open": "05:00"
+    }
+   },
    "id": "025c5433-5684-59d3-b1b7-01a1a58086e1",
    "is_published": false,
    "kind": "chain",
-   "last_verified_date": "2026-12-01",
+   "last_verified_date": "2026-12-05",
    "latitude": 42.4057894,
    "longitude": -82.9161579,
    "name": "Starbucks",
    "neighborhood": "Detroit",
    "photo_rights": null,
    "photo_url": null,
-   "source": "OpenStreetMap candidate node/5256432107, not yet verified",
+   "source": "starbucks.com store page updated 2026-12-03 (Mack & Radnor), verified 2026-12-05",
    "tags": []
   },
   {
    "address": "243 West Congress Street, Detroit, MI 48226",
-   "hours": {},
+   "hours": {
+    "fri": {
+     "close": "19:00",
+     "open": "06:00"
+    },
+    "mon": {
+     "close": "19:00",
+     "open": "06:00"
+    },
+    "sat": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "sun": {
+     "close": "17:00",
+     "open": "07:00"
+    },
+    "thu": {
+     "close": "19:00",
+     "open": "06:00"
+    },
+    "tue": {
+     "close": "19:00",
+     "open": "06:00"
+    },
+    "wed": {
+     "close": "19:00",
+     "open": "06:00"
+    }
+   },
    "id": "866a9c28-5bc7-5e1c-be04-45592dd863aa",
    "is_published": false,
    "kind": "chain",
-   "last_verified_date": "2026-12-01",
+   "last_verified_date": "2026-12-05",
    "latitude": 42.3287462,
    "longitude": -83.0488919,
    "name": "Starbucks",
    "neighborhood": "Detroit",
    "photo_rights": null,
    "photo_url": null,
-   "source": "OpenStreetMap candidate node/9537408438, not yet verified",
+   "source": "starbucks.com + Restaurantji agree (Marquette Building), verified 2026-12-05",
    "tags": []
   },
   {
@@ -3015,14 +3189,14 @@
    "id": "36bc2881-a01f-5453-ba0d-b0062e040d62",
    "is_published": false,
    "kind": "chain",
-   "last_verified_date": "2026-12-01",
+   "last_verified_date": "2026-12-05",
    "latitude": 42.3584583,
    "longitude": -83.0709067,
    "name": "Starbucks",
    "neighborhood": "Detroit",
    "photo_rights": null,
    "photo_url": null,
-   "source": "OpenStreetMap candidate node/4119748263, not yet verified",
+   "source": "HELD: Wayne State Student Center campus store, not street-facing; academic-calendar hours. Publish only with campus note.",
    "tags": []
   },
   {
@@ -3031,14 +3205,14 @@
    "id": "15269789-a60d-59d2-b4ce-9434d533858c",
    "is_published": false,
    "kind": "chain",
-   "last_verified_date": "2026-12-01",
+   "last_verified_date": "2026-12-05",
    "latitude": 42.3311984,
    "longitude": -83.0472108,
    "name": "Starbucks",
    "neighborhood": "Detroit",
    "photo_rights": null,
    "photo_url": null,
-   "source": "OpenStreetMap candidate node/2983229795, not yet verified",
+   "source": "HELD: hours conflict (starbucks.com Mon-Fri 06:00-20:00, Sat-Sun 08:00-20:00 vs Restaurantji Mon-Fri 06:00-21:00, Sat-Sun 07:00-20:00). Needs tiebreak.",
    "tags": [
     "wifi"
    ]
@@ -3049,14 +3223,14 @@
    "id": "24f02db7-72ec-56a9-875f-02a98ac4514b",
    "is_published": false,
    "kind": "chain",
-   "last_verified_date": "2026-12-01",
+   "last_verified_date": "2026-12-05",
    "latitude": 42.2537847,
    "longitude": -83.1910439,
    "name": "Starbucks",
    "neighborhood": "Lincoln Park",
    "photo_rights": null,
    "photo_url": null,
-   "source": "OpenStreetMap candidate way/691993894, not yet verified",
+   "source": "HELD: hours conflict across starbucks.com, Restaurantji, Sirved. Needs tiebreak.",
    "tags": []
   },
   {
