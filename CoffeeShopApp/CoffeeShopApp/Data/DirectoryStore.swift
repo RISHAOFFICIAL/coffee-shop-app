@@ -133,13 +133,15 @@ final class DirectoryStore: ObservableObject {
     /// list no longer includes them (a shop closed or was unpublished in
     /// Supabase). The row stays on the phone so existing visits keep their
     /// shop, but the shop stops appearing in Discover, manual check-in, and
-    /// region monitoring. User entered shops and sample shops are never
-    /// retired by the remote directory.
+    /// region monitoring. User entered shops, sample shops, and shops the
+    /// user confirmed through live search are never retired by the remote
+    /// directory: a discovered shop is the user's own record, not a
+    /// directory row.
     private func retireMissing(from dtos: [ShopDTO]) {
         let publishedIDs = Set(dtos.map { $0.id })
         let existing = (try? context.fetch(FetchDescriptor<Shop>())) ?? []
         for shop in existing where !publishedIDs.contains(shop.id) {
-            if shop.isUserEntered || shop.isSample { continue }
+            if shop.isUserEntered || shop.isSample || shop.isDiscovered { continue }
             shop.isPublished = false
             shop.updatedAt = Date()
         }
@@ -147,7 +149,11 @@ final class DirectoryStore: ObservableObject {
 
     /// Inserts new directory rows and updates changed ones, matched by the
     /// stable Supabase UUID. User entered shops and sample shops are never
-    /// overwritten by the remote directory.
+    /// overwritten by the remote directory. A shop the user confirmed
+    /// through live search keeps its local published state while the
+    /// directory row stays unpublished; if the directory later publishes
+    /// that row, the verified record takes over and the discovered label
+    /// comes off.
     private func upsert(_ dtos: [ShopDTO]) {
         let existing = (try? context.fetch(FetchDescriptor<Shop>())) ?? []
         var byID: [UUID: Shop] = [:]
@@ -158,6 +164,10 @@ final class DirectoryStore: ObservableObject {
             guard let incoming = dto.toShop() else { continue }
             if let current = byID[dto.id] {
                 if current.isUserEntered || current.isSample { continue }
+                if current.isDiscovered, !incoming.isPublished { continue }
+                if incoming.isPublished {
+                    current.isDiscovered = false
+                }
                 current.name = incoming.name
                 current.address = incoming.address
                 current.neighborhood = incoming.neighborhood

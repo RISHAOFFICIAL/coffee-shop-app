@@ -27,6 +27,21 @@ final class VisitStore: ObservableObject {
         return try? context.fetch(descriptor).first
     }
 
+    /// Every shop with a visit today. First-visit candidate selection
+    /// uses this so a place already logged today never prompts again,
+    /// even when its saved shop is not in the published directory.
+    func todaysVisitShopIDs(on date: Date = Date(), calendar: Calendar = .current) -> Set<UUID> {
+        let startOfDay = calendar.startOfDay(for: date)
+        guard let endOfDay = calendar.date(byAdding: .day, value: 1, to: startOfDay) else { return [] }
+        let descriptor = FetchDescriptor<Visit>(
+            predicate: #Predicate { visit in
+                visit.checkedInAt >= startOfDay && visit.checkedInAt < endOfDay
+            }
+        )
+        let visits = (try? context.fetch(descriptor)) ?? []
+        return Set(visits.map(\.shopID))
+    }
+
     /// Saves a check in. When the same shop already has a visit today, no
     /// duplicate is created: the existing visit is returned with
     /// `wasDuplicate` set, and the caller opens it instead.
@@ -297,17 +312,52 @@ final class VisitStore: ObservableObject {
     // MARK: - Dismissals and the recovery card
 
     func recordDismissal(shop: Shop, at date: Date = Date()) {
-        let shopID = shop.id
-        var descriptor = FetchDescriptor<DismissedArrival>(
-            predicate: #Predicate { arrival in arrival.shopID == shopID }
-        )
-        descriptor.fetchLimit = 1
-        if (try? context.fetch(descriptor).first) != nil {
-            return
+        let startOfDay = Calendar.current.startOfDay(for: date)
+        let existing = (try? context.fetch(FetchDescriptor<DismissedArrival>())) ?? []
+        for arrival in existing where arrival.shopID == shop.id {
+            if arrival.dismissedAt >= startOfDay {
+                return
+            }
+            context.delete(arrival)
         }
         let arrival = DismissedArrival(shopID: shop.id, shopName: shop.name, neighborhood: shop.neighborhood, dismissedAt: date)
         context.insert(arrival)
         try? context.save()
+    }
+
+    /// Records a dismissed first-visit prompt. The place is not saved
+    /// as a Shop here; the dismissal row carries its fields so the
+    /// recovery card can materialize it if the user logs it by hand.
+    func recordDismissal(promptID: UUID, place: DiscoveredPlace, at date: Date = Date()) {
+        let startOfDay = Calendar.current.startOfDay(for: date)
+        let existing = (try? context.fetch(FetchDescriptor<DismissedArrival>())) ?? []
+        for arrival in existing where arrival.discoveredPlaceID == place.id {
+            if arrival.dismissedAt >= startOfDay {
+                return
+            }
+            context.delete(arrival)
+        }
+        let arrival = DismissedArrival(
+            shopID: promptID,
+            shopName: place.name,
+            neighborhood: place.neighborhood,
+            dismissedAt: date,
+            discoveredPlace: place
+        )
+        context.insert(arrival)
+        try? context.save()
+    }
+
+    /// Removes one recovery row after it was logged by hand.
+    func removeDismissal(id: UUID) {
+        var descriptor = FetchDescriptor<DismissedArrival>(
+            predicate: #Predicate { arrival in arrival.id == id }
+        )
+        descriptor.fetchLimit = 1
+        if let arrival = try? context.fetch(descriptor).first {
+            context.delete(arrival)
+            try? context.save()
+        }
     }
 
     /// Today's dismissed arrivals, newest first. Older rows are cleaned up

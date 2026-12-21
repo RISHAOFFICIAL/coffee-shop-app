@@ -5,12 +5,19 @@ import CoreLocation
 /// The app monitors the nearest shops up to the iOS limit of 20 regions
 /// and refreshes that set as the user moves, using significant location
 /// changes rather than continuous tracking (build spec). No location is
-/// uploaded: region events are processed on the device only.
+/// uploaded: region events are processed on the device only. One
+/// region slot can be lent to a first-visit candidate cafe that is not
+/// in the directory yet, so leaving it cancels its pending prompt the
+/// same way leaving a directory shop does.
 final class LocationService: NSObject, ObservableObject {
     /// iOS allows 20 monitored regions per app.
     static let maxMonitoredRegions = 20
     /// A shop region covers the shop and the sidewalk outside it.
     static let regionRadius: CLLocationDistance = 100
+    /// A first-visit candidate region matches the prompt delivery
+    /// radius: leaving it means the user is no longer at the cafe.
+    static let firstVisitRegionRadius: CLLocationDistance = 150
+    private static let firstVisitRegionPrefix = "first-visit-"
 
     @Published private(set) var authorizationStatus: CLAuthorizationStatus = .notDetermined
     @Published private(set) var lastLocation: CLLocation?
@@ -21,6 +28,9 @@ final class LocationService: NSObject, ObservableObject {
     var onRegionExit: ((UUID) -> Void)?
     /// Called when a significant move suggests the nearest 20 shops changed.
     var onSignificantMove: (() -> Void)?
+    /// Called with the prompt id when the user leaves a first-visit
+    /// candidate region, so its pending prompt can be cancelled.
+    var onFirstVisitRegionExit: ((UUID) -> Void)?
 
     private let manager = CLLocationManager()
 
@@ -83,18 +93,25 @@ final class LocationService: NSObject, ObservableObject {
         manager.stopMonitoringSignificantLocationChanges()
     }
 
-    /// Monitors the nearest shops to `center`, up to the iOS limit of 20.
-    /// Sample shops are never monitored. Shops already monitored stay
-    /// monitored; only the changed set is touched.
-    func refreshMonitoredRegions(near shops: [Shop], center: CLLocation) {
+    /// Monitors the nearest shops to `center`, up to `directoryLimit`
+    /// regions. The limit drops to 19 while a first-visit candidate
+    /// holds the remaining slot. Sample shops are never monitored.
+    /// Shops already monitored stay monitored; only the changed set is
+    /// touched, and the candidate region is never dropped here.
+    func refreshMonitoredRegions(
+        near shops: [Shop],
+        center: CLLocation,
+        directoryLimit: Int = LocationService.maxMonitoredRegions
+    ) {
         guard CLLocationManager.isMonitoringAvailable(for: CLCircularRegion.self),
               isAuthorized else { return }
         let nearest = shops
             .filter { !$0.isSample && $0.isPublished }
             .sorted { ($0.distance(from: center) ?? .greatestFiniteMagnitude) < ($1.distance(from: center) ?? .greatestFiniteMagnitude) }
-            .prefix(Self.maxMonitoredRegions)
+            .prefix(max(0, min(directoryLimit, Self.maxMonitoredRegions)))
         let wantedIDs = Set(nearest.map { $0.id.uuidString })
         for region in manager.monitoredRegions {
+            if region.identifier.hasPrefix(Self.firstVisitRegionPrefix) { continue }
             if !wantedIDs.contains(region.identifier) {
                 manager.stopMonitoring(for: region)
             }
@@ -109,6 +126,33 @@ final class LocationService: NSObject, ObservableObject {
             region.notifyOnEntry = true
             region.notifyOnExit = true
             manager.startMonitoring(for: region)
+        }
+    }
+
+    /// Watches one first-visit candidate cafe until its prompt fires,
+    /// is answered, or is cancelled. Only the exit matters: entry was
+    /// already established by the live-search candidate check.
+    func startMonitoringFirstVisitRegion(promptID: UUID, coordinate: CLLocationCoordinate2D) {
+        guard CLLocationManager.isMonitoringAvailable(for: CLCircularRegion.self),
+              isAuthorized else { return }
+        let identifier = Self.firstVisitRegionPrefix + promptID.uuidString
+        if manager.monitoredRegions.contains(where: { $0.identifier == identifier }) {
+            return
+        }
+        let region = CLCircularRegion(
+            center: coordinate,
+            radius: Self.firstVisitRegionRadius,
+            identifier: identifier
+        )
+        region.notifyOnEntry = false
+        region.notifyOnExit = true
+        manager.startMonitoring(for: region)
+    }
+
+    func stopMonitoringFirstVisitRegion(promptID: UUID) {
+        let identifier = Self.firstVisitRegionPrefix + promptID.uuidString
+        for region in manager.monitoredRegions where region.identifier == identifier {
+            manager.stopMonitoring(for: region)
         }
     }
 
@@ -148,6 +192,12 @@ extension LocationService: CLLocationManagerDelegate {
     }
 
     func locationManager(_ manager: CLLocationManager, didExitRegion region: CLRegion) {
+        if region.identifier.hasPrefix(LocationService.firstVisitRegionPrefix) {
+            let promptIDString = String(region.identifier.dropFirst(LocationService.firstVisitRegionPrefix.count))
+            guard let promptID = UUID(uuidString: promptIDString) else { return }
+            onFirstVisitRegionExit?(promptID)
+            return
+        }
         guard let shopID = UUID(uuidString: region.identifier) else { return }
         onRegionExit?(shopID)
     }

@@ -23,6 +23,13 @@ struct CheckInPromptView: View {
                 Text("\(prompt.neighborhood), Detroit")
                     .font(.coffeeBody)
                     .foregroundStyle(.appTextSecondary)
+                if prompt.isFirstVisit {
+                    Text("Found nearby through Apple Maps, not verified directory data yet. Checking in saves it as one of your shops.")
+                        .font(.coffeeSecondary)
+                        .foregroundStyle(.appTextSecondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 24)
+                }
                 Text("One tap saves this visit, with today and the neighborhood filled in for you.")
                     .font(.coffeeBody)
                     .foregroundStyle(.appTextSecondary)
@@ -35,7 +42,11 @@ struct CheckInPromptView: View {
                 }
                 .buttonStyle(PrimaryButtonStyle())
                 Button("Not This Shop") {
-                    checkInManager.startCorrection(for: prompt.shopID)
+                    if let place = prompt.discoveredPlace {
+                        checkInManager.startCorrection(promptID: prompt.id, place: place)
+                    } else if let shopID = prompt.shopID {
+                        checkInManager.startCorrection(for: shopID)
+                    }
                 }
                 .buttonStyle(SecondaryButtonStyle())
                 Button("Dismiss") {

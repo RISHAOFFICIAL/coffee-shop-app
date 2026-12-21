@@ -4,12 +4,36 @@ import CoreLocation
 import UIKit
 
 /// One arrival waiting for an answer: the in app check in prompt (Screen 6).
+/// A directory arrival carries its shop id. A first-visit arrival
+/// carries the discovered place instead, because that cafe is not a
+/// saved Shop until the user checks in.
 struct PendingArrival: Identifiable, Equatable {
-    var id: UUID { shopID }
-    var shopID: UUID
+    var id: UUID
+    var shopID: UUID?
     var shopName: String
     var neighborhood: String
     var arrivedAt: Date
+    var discoveredPlace: DiscoveredPlace?
+
+    init(shop: Shop, arrivedAt: Date = Date()) {
+        self.id = shop.id
+        self.shopID = shop.id
+        self.shopName = shop.name
+        self.neighborhood = shop.neighborhood
+        self.arrivedAt = arrivedAt
+        self.discoveredPlace = nil
+    }
+
+    init(promptID: UUID, place: DiscoveredPlace, arrivedAt: Date = Date()) {
+        self.id = promptID
+        self.shopID = nil
+        self.shopName = place.name
+        self.neighborhood = place.neighborhood
+        self.arrivedAt = arrivedAt
+        self.discoveredPlace = place
+    }
+
+    var isFirstVisit: Bool { discoveredPlace != nil }
 }
 
 /// Orchestrates the automatic check in flow (Stories S5, S6, S7).
@@ -24,6 +48,15 @@ struct PendingArrival: Identifiable, Equatable {
 /// location update cancels a scheduled prompt once the user is clearly
 /// gone, and delivery itself requires a fresh fix that still puts the
 /// user at the shop. A wrong prompt is worse than none.
+///
+/// First-visit prompts (Risha's pick, Dec 21, 2026) extend the same
+/// flow to a cafe that is not in the published directory: a location
+/// wake runs the Apple Maps cafe search, one unambiguous cafe within
+/// 100 m becomes a candidate, and the same brief stay, cancellation,
+/// fresh-fix, no-repeat, and recovery rules apply. Checking in saves
+/// the discovered shop locally through the live-search flow, so later
+/// visits use normal region monitoring. Nothing is published to any
+/// shared directory.
 @MainActor
 final class CheckInManager: ObservableObject {
     /// The brief stay rule: a prompt fires only after this long inside a
@@ -38,6 +71,14 @@ final class CheckInManager: ObservableObject {
     /// A scheduled prompt is cancelled once the user is clearly gone,
     /// even if iOS has not delivered the region exit yet.
     static let promptCancelRadius: CLLocationDistance = 300
+    /// First-visit candidate checks search this far around the user.
+    /// The candidate itself must be much closer; the wider net is what
+    /// lets the ambiguity guard see the second cafe.
+    static let firstVisitSearchRadius: CLLocationDistance = 500
+    /// Candidate checks are throttled so location wakes never turn
+    /// into continuous Apple Maps querying.
+    static let firstVisitSearchMinInterval: TimeInterval = 90
+    static let firstVisitSearchMinMoveMeters: CLLocationDistance = 50
 
     /// The in app prompt, shown as a sheet when set.
     @Published var pendingPrompt: PendingArrival?
@@ -68,6 +109,15 @@ final class CheckInManager: ObservableObject {
     private var scheduledPromptShopIDs: Set<UUID> = []
     /// A prompt waiting on one fresh location fix before it may deliver.
     private var awaitingFreshLocationShopID: UUID?
+    /// First-visit prompt state, persisted on device so cancellation
+    /// and the no-repeat rule survive the app being killed.
+    private let firstVisitStateStore = FirstVisitPromptStateStore()
+    private var scheduledFirstVisit: ScheduledFirstVisitPrompt?
+    private var awaitingFreshFirstVisit: ScheduledFirstVisitPrompt?
+    private var firstVisitSearchTask: Task<Void, Never>?
+    private var firstVisitBackgroundTaskID: UIBackgroundTaskIdentifier = .invalid
+    private var lastFirstVisitSearchAt: Date?
+    private var lastFirstVisitSearchLocation: CLLocation?
     /// Observes remote settings changes from sync, so a prompts flip
     /// on another device starts or stops monitoring here.
     private var settingsChangedObserver: NSObjectProtocol?
@@ -88,6 +138,7 @@ final class CheckInManager: ObservableObject {
         self.wantToGoStore = WantToGoStore(context: context)
         self.locationService = locationService
         self.notificationService = notificationService
+        self.scheduledFirstVisit = firstVisitStateStore.scheduledPrompt
 
         // Callbacks hop to the main actor explicitly: location and
         // notification callbacks arrive outside Swift concurrency.
@@ -99,6 +150,9 @@ final class CheckInManager: ObservableObject {
         }
         locationService.onSignificantMove = { [weak self] in
             Task { @MainActor in self?.handleLocationUpdate() }
+        }
+        locationService.onFirstVisitRegionExit = { [weak self] promptID in
+            Task { @MainActor in self?.handleFirstVisitRegionExit(promptID) }
         }
         notificationService.onForegroundPrompt = { [weak self] shopID in
             Task { @MainActor in self?.deliverPrompt(for: shopID) }
@@ -114,6 +168,21 @@ final class CheckInManager: ObservableObject {
         }
         notificationService.onDismissAction = { [weak self] shopID in
             Task { @MainActor in self?.dismissFromNotification(shopID: shopID) }
+        }
+        notificationService.onFirstVisitForegroundPrompt = { [weak self] promptID, place in
+            Task { @MainActor in self?.deliverFirstVisitPrompt(promptID: promptID, place: place) }
+        }
+        notificationService.onFirstVisitNotificationTapped = { [weak self] promptID, place in
+            Task { @MainActor in self?.deliverFirstVisitPrompt(promptID: promptID, place: place) }
+        }
+        notificationService.onFirstVisitCheckInAction = { [weak self] promptID, place in
+            Task { @MainActor in self?.checkInFromFirstVisitNotification(promptID: promptID, place: place) }
+        }
+        notificationService.onFirstVisitNotThisShopAction = { [weak self] promptID, place in
+            Task { @MainActor in self?.startCorrection(promptID: promptID, place: place) }
+        }
+        notificationService.onFirstVisitDismissAction = { [weak self] promptID, place in
+            Task { @MainActor in self?.dismissFromFirstVisitNotification(promptID: promptID, place: place) }
         }
         settingsChangedObserver = NotificationCenter.default.addObserver(
             forName: .coffeeShopSettingsChanged,
@@ -131,6 +200,7 @@ final class CheckInManager: ObservableObject {
             NotificationCenter.default.removeObserver(settingsChangedObserver)
         }
         deleteExpiryTask?.cancel()
+        firstVisitSearchTask?.cancel()
     }
 
     // MARK: - Region events
@@ -153,6 +223,10 @@ final class CheckInManager: ObservableObject {
     }
 
     private func handleRegionEntry(_ shopID: UUID) {
+        // One arrival, one prompt: a scheduled first-visit candidate
+        // already passed the ambiguity guards, so a nearby directory
+        // region does not add a second prompt for the same stay.
+        guard scheduledFirstVisit == nil else { return }
         guard promptsEnabled, let shop = fetchShop(id: shopID), !shop.isSample, shop.isPublished else { return }
         // Never prompt twice for the same day: an existing visit or a
         // dismissal already answers this arrival.
@@ -170,9 +244,10 @@ final class CheckInManager: ObservableObject {
 
     /// Every location update (including background significant changes):
     /// cancel scheduled prompts for shops the user has clearly left,
-    /// retry a delivery that was waiting on a fresh fix, then refresh
-    /// the monitored set. The sweep is what stops a drive by prompt
-    /// when iOS delivers the region exit late.
+    /// retry a delivery that was waiting on a fresh fix, refresh the
+    /// monitored set, then check whether the user has arrived at a
+    /// cafe that is not in the directory yet. The sweep is what stops
+    /// a drive by prompt when iOS delivers the region exit late.
     private func handleLocationUpdate() {
         if let location = locationService.lastLocation {
             for shopID in Array(scheduledPromptShopIDs) {
@@ -185,11 +260,236 @@ final class CheckInManager: ObservableObject {
                     scheduledPromptShopIDs.remove(shopID)
                 }
             }
+            sweepScheduledFirstVisit(at: location)
         }
         if let awaiting = awaitingFreshLocationShopID {
             awaitingFreshLocationShopID = nil
             deliverPrompt(for: awaiting, isRetry: true)
         }
+        if let awaiting = awaitingFreshFirstVisit {
+            awaitingFreshFirstVisit = nil
+            deliverFirstVisitPrompt(
+                promptID: awaiting.promptID,
+                place: awaiting.place,
+                isRetry: true
+            )
+        }
+        refreshMonitoredRegions()
+        if let location = locationService.lastLocation {
+            checkForFirstVisitCandidate(at: location)
+        }
+    }
+
+    // MARK: - First-visit prompts
+
+    /// Before the fire time, being clearly gone cancels the prompt
+    /// without marking it, so a later real stay today can still
+    /// prompt. After the fire time the prompt has fired: leaving
+    /// marks the place prompted for that day, and an ignored prompt
+    /// expires after two hours the same way. Either way the same
+    /// place never prompts twice in one day, while tapping the fired
+    /// notification still opens this same prompt.
+    private func sweepScheduledFirstVisit(at location: CLLocation) {
+        guard let scheduled = scheduledFirstVisit else { return }
+        let now = Date()
+        if now >= scheduled.fireAt.addingTimeInterval(2 * 60 * 60) {
+            firstVisitStateStore.markPrompted(placeID: scheduled.place.id, on: scheduled.fireAt)
+            clearScheduledFirstVisit()
+            return
+        }
+        let distance = scheduled.place.distance(from: location)
+        if Self.shouldCancelScheduledPrompt(distance: distance) {
+            if now >= scheduled.fireAt {
+                firstVisitStateStore.markPrompted(placeID: scheduled.place.id, on: scheduled.fireAt)
+            } else {
+                notificationService.cancelFirstVisitPrompt(promptID: scheduled.promptID)
+            }
+            clearScheduledFirstVisit()
+        }
+    }
+
+    /// Leaving the candidate region cancels the pending prompt, the
+    /// same no-drive-by rule as a directory shop exit.
+    private func handleFirstVisitRegionExit(_ promptID: UUID) {
+        guard let scheduled = scheduledFirstVisit, scheduled.promptID == promptID else { return }
+        if Date() >= scheduled.fireAt {
+            firstVisitStateStore.markPrompted(placeID: scheduled.place.id, on: scheduled.fireAt)
+        } else {
+            notificationService.cancelFirstVisitPrompt(promptID: promptID)
+        }
+        clearScheduledFirstVisit()
+        refreshMonitoredRegions()
+    }
+
+    private func clearScheduledFirstVisit() {
+        if let scheduled = scheduledFirstVisit {
+            locationService.stopMonitoringFirstVisitRegion(promptID: scheduled.promptID)
+        }
+        scheduledFirstVisit = nil
+        firstVisitStateStore.scheduledPrompt = nil
+    }
+
+    /// Runs the Apple Maps cafe search around the current location
+    /// and schedules a prompt when exactly one safe candidate cafe is
+    /// within reach. Throttled, and never while another prompt is
+    /// scheduled, showing, or waiting on a fresh fix.
+    private func checkForFirstVisitCandidate(at location: CLLocation) {
+        guard promptsEnabled, locationService.isAuthorized else { return }
+        guard scheduledFirstVisit == nil,
+              scheduledPromptShopIDs.isEmpty,
+              pendingPrompt == nil,
+              awaitingFreshFirstVisit == nil else { return }
+        // A stale or very rough fix cannot place the user at a cafe.
+        let locationAge = Date().timeIntervalSince(location.timestamp)
+        guard locationAge <= 180,
+              location.horizontalAccuracy >= 0,
+              location.horizontalAccuracy <= 150 else { return }
+        if let lastAt = lastFirstVisitSearchAt,
+           let lastLocation = lastFirstVisitSearchLocation,
+           Date().timeIntervalSince(lastAt) < Self.firstVisitSearchMinInterval,
+           location.distance(from: lastLocation) < Self.firstVisitSearchMinMoveMeters {
+            return
+        }
+        lastFirstVisitSearchAt = Date()
+        lastFirstVisitSearchLocation = location
+        firstVisitSearchTask?.cancel()
+        beginFirstVisitBackgroundTask()
+        let backgroundTaskID = firstVisitBackgroundTaskID
+        firstVisitSearchTask = Task { [weak self] in
+            defer {
+                self?.endFirstVisitBackgroundTask(backgroundTaskID)
+            }
+            do {
+                let places = try await LivePlaceSearch.searchNearby(
+                    center: location.coordinate,
+                    radiusMeters: Self.firstVisitSearchRadius,
+                    cafeCategoryOnly: true
+                )
+                guard !Task.isCancelled, let self else { return }
+                // Judge the candidate against the freshest fix, not
+                // the one that started the search.
+                let judgeLocation = self.locationService.lastLocation ?? location
+                self.scheduleFirstVisitCandidate(from: places, at: judgeLocation)
+            } catch {
+                if !Task.isCancelled {
+                    print("First-visit candidate search failed: \(error.localizedDescription)")
+                }
+            }
+        }
+    }
+
+    private func beginFirstVisitBackgroundTask() {
+        guard firstVisitBackgroundTaskID == .invalid else { return }
+        firstVisitBackgroundTaskID = UIApplication.shared.beginBackgroundTask(
+            withName: "Cupmarks first-visit arrival check"
+        ) { [weak self] in
+            Task { @MainActor in
+                guard let self else { return }
+                self.firstVisitSearchTask?.cancel()
+                self.endFirstVisitBackgroundTask(self.firstVisitBackgroundTaskID)
+            }
+        }
+    }
+
+    private func endFirstVisitBackgroundTask(_ taskID: UIBackgroundTaskIdentifier) {
+        guard taskID != .invalid, firstVisitBackgroundTaskID == taskID else { return }
+        firstVisitBackgroundTaskID = .invalid
+        UIApplication.shared.endBackgroundTask(taskID)
+    }
+
+    /// Applies the candidate guards and, when one cafe passes, starts
+    /// its brief stay check: persisted schedule, candidate region,
+    /// and the delayed local notification.
+    private func scheduleFirstVisitCandidate(from places: [DiscoveredPlace], at location: CLLocation) {
+        guard promptsEnabled,
+              scheduledFirstVisit == nil,
+              scheduledPromptShopIDs.isEmpty,
+              pendingPrompt == nil else { return }
+        let shops = (try? context.fetch(FetchDescriptor<Shop>())) ?? []
+        var excludedPlaceIDs = firstVisitStateStore.promptedPlaceIDs()
+        excludedPlaceIDs.formUnion(recoveryArrivals.compactMap(\.discoveredPlaceID))
+        var excludedShopIDs = visitStore.todaysVisitShopIDs()
+        excludedShopIDs.formUnion(recoveryArrivals.map(\.shopID))
+        guard let candidate = FirstVisitPromptLogic.candidate(
+            from: places,
+            shops: shops,
+            userLocation: location,
+            excludedPlaceIDs: excludedPlaceIDs,
+            excludedShopIDs: excludedShopIDs
+        ) else { return }
+
+        let now = Date()
+        let scheduled = ScheduledFirstVisitPrompt(
+            promptID: UUID(),
+            place: candidate,
+            detectedAt: now,
+            fireAt: now.addingTimeInterval(Self.briefStaySeconds)
+        )
+        scheduledFirstVisit = scheduled
+        firstVisitStateStore.scheduledPrompt = scheduled
+        // Free one region slot for the candidate, then watch for the
+        // exit that cancels the prompt.
+        refreshMonitoredRegions()
+        locationService.startMonitoringFirstVisitRegion(
+            promptID: scheduled.promptID,
+            coordinate: candidate.coordinate
+        )
+        notificationService.scheduleFirstVisitPrompt(
+            promptID: scheduled.promptID,
+            place: candidate,
+            after: Self.briefStaySeconds
+        )
+    }
+
+    /// Delivers a first-visit prompt in the app under the same rules
+    /// as a directory prompt: fresh fix, still at the cafe, never
+    /// twice for the same place in one day.
+    private func deliverFirstVisitPrompt(promptID: UUID, place: DiscoveredPlace, isRetry: Bool = false) {
+        if scheduledFirstVisit?.promptID == promptID {
+            clearScheduledFirstVisit()
+        }
+        guard promptsEnabled else { return }
+        if firstVisitStateStore.promptedPlaceIDs().contains(place.id) {
+            return
+        }
+        if recoveryArrivals.contains(where: { $0.discoveredPlaceID == place.id }) { return }
+        let shops = (try? context.fetch(FetchDescriptor<Shop>())) ?? []
+        let visitedToday = visitStore.todaysVisitShopIDs()
+        if shops.contains(where: { visitedToday.contains($0.id) && LivePlaceSearch.matches(place, shop: $0) }) {
+            return
+        }
+        if let pendingPrompt, pendingPrompt.id != promptID {
+            // Another prompt is already showing for this arrival.
+            // Leave the quiet recovery card instead of stacking.
+            firstVisitStateStore.markPrompted(placeID: place.id)
+            visitStore.recordDismissal(promptID: promptID, place: place)
+            refreshRecovery()
+            refreshMonitoredRegions()
+            return
+        }
+        let location = locationService.lastLocation
+        let distance = location.flatMap { place.distance(from: $0) }
+        let locationAge = location.map { Date().timeIntervalSince($0.timestamp) }
+        guard Self.shouldDeliverPrompt(distance: distance, locationAge: locationAge) else {
+            let fixIsStaleOrMissing = locationAge.map { $0 > Self.promptLocationMaxAge } ?? true
+            if fixIsStaleOrMissing, !isRetry {
+                awaitingFreshFirstVisit = ScheduledFirstVisitPrompt(
+                    promptID: promptID,
+                    place: place,
+                    detectedAt: Date(),
+                    fireAt: Date()
+                )
+                locationService.requestOneShotLocation()
+            }
+            return
+        }
+        firstVisitStateStore.markPrompted(placeID: place.id)
+        pendingPrompt = PendingArrival(promptID: promptID, place: place)
+        let settings = UserSettings.current(in: context)
+        settings.lastPromptDate = Date()
+        settings.lastPromptShopName = place.name
+        settings.updatedAt = Date()
+        try? context.save()
         refreshMonitoredRegions()
     }
 
@@ -202,6 +502,13 @@ final class CheckInManager: ObservableObject {
         guard promptsEnabled, let shop = fetchShop(id: shopID), !shop.isSample, shop.isPublished else { return }
         if visitStore.existingVisit(shopID: shopID, on: Date()) != nil { return }
         if recoveryArrivals.contains(where: { $0.shopID == shopID }) { return }
+        if let pendingPrompt, pendingPrompt.shopID != shopID {
+            // Another prompt is already showing for this arrival.
+            // Leave the quiet recovery card instead of stacking.
+            visitStore.recordDismissal(shop: shop)
+            refreshRecovery()
+            return
+        }
         let location = locationService.lastLocation
         let distance = location.flatMap { shop.distance(from: $0) }
         let locationAge = location.map { Date().timeIntervalSince($0.timestamp) }
@@ -213,12 +520,7 @@ final class CheckInManager: ObservableObject {
             }
             return
         }
-        pendingPrompt = PendingArrival(
-            shopID: shop.id,
-            shopName: shop.name,
-            neighborhood: shop.neighborhood,
-            arrivedAt: Date()
-        )
+        pendingPrompt = PendingArrival(shop: shop)
         let settings = UserSettings.current(in: context)
         settings.lastPromptDate = Date()
         settings.lastPromptShopName = shop.name
@@ -228,20 +530,32 @@ final class CheckInManager: ObservableObject {
 
     // MARK: - Prompt answers
 
-    /// One tap save from the prompt (Story S6). Returns the saved visit, or
-    /// the existing visit when duplicate protection kicked in.
+    /// One tap save from the prompt (Story S6). A first-visit prompt
+    /// materializes the discovered shop first, through the same
+    /// live-search flow as a Discover check in, so future visits use
+    /// normal region monitoring.
     func confirmCheckIn() {
-        guard let prompt = pendingPrompt, let shop = fetchShop(id: prompt.shopID) else { return }
+        guard let prompt = pendingPrompt else { return }
         pendingPrompt = nil
+        if let place = prompt.discoveredPlace {
+            let shop = DiscoveredShopStore.materialize(place, in: context)
+            save(shop: shop, source: .automatic)
+            refreshMonitoredRegions()
+            return
+        }
+        guard let shopID = prompt.shopID, let shop = fetchShop(id: shopID) else { return }
         save(shop: shop, source: .automatic)
     }
 
     func dismissPrompt() {
-        guard let prompt = pendingPrompt, let shop = fetchShop(id: prompt.shopID) else {
-            pendingPrompt = nil
+        guard let prompt = pendingPrompt else { return }
+        pendingPrompt = nil
+        if let place = prompt.discoveredPlace {
+            visitStore.recordDismissal(promptID: prompt.id, place: place)
+            refreshRecovery()
             return
         }
-        pendingPrompt = nil
+        guard let shopID = prompt.shopID, let shop = fetchShop(id: shopID) else { return }
         visitStore.recordDismissal(shop: shop)
         refreshRecovery()
     }
@@ -250,6 +564,20 @@ final class CheckInManager: ObservableObject {
         pendingPrompt = nil
         correctionTargetVisit = nil
         correctionSource = fetchShop(id: shopID)
+    }
+
+    /// Not This Shop from a first-visit prompt. The correction list
+    /// only needs the cafe name and spot, so it gets a transient shop
+    /// that is never inserted: the wrong place is not saved.
+    func startCorrection(promptID: UUID, place: DiscoveredPlace) {
+        pendingPrompt = nil
+        correctionTargetVisit = nil
+        if scheduledFirstVisit?.promptID == promptID {
+            clearScheduledFirstVisit()
+        }
+        firstVisitStateStore.markPrompted(placeID: place.id)
+        correctionSource = place.makeShop()
+        refreshMonitoredRegions()
     }
 
     /// Picks the corrected shop. In the prompt flow this saves the check
@@ -342,6 +670,31 @@ final class CheckInManager: ObservableObject {
         refreshRecovery()
     }
 
+    /// Check In tapped on a first-visit notification: save the
+    /// discovered shop locally, then the visit, exactly like a
+    /// Discover live-search check in.
+    private func checkInFromFirstVisitNotification(promptID: UUID, place: DiscoveredPlace) {
+        if scheduledFirstVisit?.promptID == promptID {
+            clearScheduledFirstVisit()
+        }
+        firstVisitStateStore.markPrompted(placeID: place.id)
+        let shop = DiscoveredShopStore.materialize(place, in: context)
+        save(shop: shop, source: .automatic)
+        refreshMonitoredRegions()
+    }
+
+    /// Dismiss tapped on a first-visit notification: no visit, no
+    /// second notification, and the quiet recovery card for today.
+    private func dismissFromFirstVisitNotification(promptID: UUID, place: DiscoveredPlace) {
+        if scheduledFirstVisit?.promptID == promptID {
+            clearScheduledFirstVisit()
+        }
+        firstVisitStateStore.markPrompted(placeID: place.id)
+        visitStore.recordDismissal(promptID: promptID, place: place)
+        refreshRecovery()
+        refreshMonitoredRegions()
+    }
+
     // MARK: - Manual check in (Story S7)
 
     func manualCheckIn(shop: Shop) {
@@ -378,7 +731,18 @@ final class CheckInManager: ObservableObject {
     }
 
     /// Logs a visit from the recovery card, then clears that dismissal.
+    /// A first-visit recovery materializes the discovered shop first,
+    /// so logging it by hand still makes it one of the user's shops.
     func checkInFromRecovery(_ arrival: DismissedArrival) {
+        if let place = arrival.discoveredPlace {
+            let shop = DiscoveredShopStore.materialize(place, in: context)
+            if save(shop: shop, source: .manual) {
+                visitStore.removeDismissal(id: arrival.id)
+                refreshRecovery()
+                refreshMonitoredRegions()
+            }
+            return
+        }
         guard let shop = fetchShop(id: arrival.shopID) else { return }
         save(shop: shop, source: .manual)
     }
@@ -480,20 +844,45 @@ final class CheckInManager: ObservableObject {
         if enabled {
             startMonitoring()
         } else {
-            locationService.stopAllMonitoring()
-            notificationService.cancelAllArrivalPrompts()
-            scheduledPromptShopIDs = []
-            awaitingFreshLocationShopID = nil
-            pendingPrompt = nil
+            stopAllPromptWork()
         }
+    }
+
+    /// Prompts off, from Settings or a synced setting: monitoring
+    /// stops, pending prompts are cancelled, and no first-visit
+    /// candidate check runs.
+    private func stopAllPromptWork() {
+        locationService.stopAllMonitoring()
+        notificationService.cancelAllArrivalPrompts()
+        scheduledPromptShopIDs = []
+        awaitingFreshLocationShopID = nil
+        firstVisitSearchTask?.cancel()
+        awaitingFreshFirstVisit = nil
+        clearScheduledFirstVisit()
+        pendingPrompt = nil
     }
 
     /// Starts region monitoring for the nearest shops. Called on launch
     /// (when authorized and prompts are on) and when the user moves.
+    /// A persisted first-visit schedule is restored or expired here,
+    /// and one location fix is requested so arriving before launch
+    /// still gets its candidate check.
     func startMonitoring() {
         guard promptsEnabled, locationService.isAuthorized else { return }
         locationService.startSignificantChangeMonitoring()
+        if let scheduled = scheduledFirstVisit {
+            if Date() >= scheduled.fireAt.addingTimeInterval(2 * 60 * 60) {
+                firstVisitStateStore.markPrompted(placeID: scheduled.place.id, on: scheduled.fireAt)
+                clearScheduledFirstVisit()
+            } else {
+                locationService.startMonitoringFirstVisitRegion(
+                    promptID: scheduled.promptID,
+                    coordinate: scheduled.place.coordinate
+                )
+            }
+        }
         refreshMonitoredRegions()
+        locationService.requestOneShotLocation()
     }
 
     func refreshMonitoredRegions() {
@@ -501,7 +890,15 @@ final class CheckInManager: ObservableObject {
         let shops = (try? context.fetch(FetchDescriptor<Shop>())) ?? []
         let center = locationService.lastLocation
             ?? CLLocation(latitude: DetroitCenter.coordinate.latitude, longitude: DetroitCenter.coordinate.longitude)
-        locationService.refreshMonitoredRegions(near: shops, center: center)
+        // One slot is lent to a scheduled first-visit candidate.
+        let directoryLimit = scheduledFirstVisit == nil
+            ? LocationService.maxMonitoredRegions
+            : LocationService.maxMonitoredRegions - 1
+        locationService.refreshMonitoredRegions(
+            near: shops,
+            center: center,
+            directoryLimit: directoryLimit
+        )
     }
 
     func refreshRecovery() {
@@ -571,11 +968,7 @@ final class CheckInManager: ObservableObject {
         if promptsEnabled {
             startMonitoring()
         } else {
-            locationService.stopAllMonitoring()
-            notificationService.cancelAllArrivalPrompts()
-            scheduledPromptShopIDs = []
-            awaitingFreshLocationShopID = nil
-            pendingPrompt = nil
+            stopAllPromptWork()
         }
     }
 }

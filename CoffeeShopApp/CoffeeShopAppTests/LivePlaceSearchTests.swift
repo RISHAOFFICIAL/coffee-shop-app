@@ -225,6 +225,29 @@ struct LivePlaceSearchTests {
         #expect(try context.fetchCount(FetchDescriptor<Shop>()) == 1)
     }
 
+    @Test func materializePromotesUnpublishedMatchForThisUserOnly() throws {
+        let container = try ModelContainer(
+            for: Schema([Shop.self]),
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+        )
+        let context = ModelContext(container)
+        // A Starbucks-style row: present in the data, kept out of the
+        // published directory. The user's own check in makes it their
+        // discovered shop so future visits can prompt.
+        let unpublished = makeShop(name: "Starbucks", kind: .chain)
+        unpublished.isPublished = false
+        context.insert(unpublished)
+        try context.save()
+        let saved = DiscoveredShopStore.materialize(
+            makePlace(name: "Starbucks"),
+            in: context
+        )
+        #expect(saved.id == unpublished.id)
+        #expect(saved.isPublished)
+        #expect(saved.isDiscovered)
+        #expect(try context.fetchCount(FetchDescriptor<Shop>()) == 1)
+    }
+
     @Test func materializePrefersVerifiedDirectoryShop() throws {
         let container = try ModelContainer(
             for: Schema([Shop.self]),

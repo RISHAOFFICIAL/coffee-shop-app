@@ -81,6 +81,7 @@
 		700000000000000000000074 /* DiscoveredPlaceViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 600000000000000000000074 /* DiscoveredPlaceViews.swift */; };
 		700000000000000000000075 /* LivePlaceSearchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 600000000000000000000075 /* LivePlaceSearchTests.swift */; };
 		700000000000000000000076 /* ArrivalPromptTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 600000000000000000000076 /* ArrivalPromptTests.swift */; };
+		700000000000000000000077 /* FirstVisitPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 600000000000000000000077 /* FirstVisitPrompt.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -171,6 +172,7 @@
 		600000000000000000000074 /* DiscoveredPlaceViews.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DiscoveredPlaceViews.swift; sourceTree = "<group>"; };
 		600000000000000000000075 /* LivePlaceSearchTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LivePlaceSearchTests.swift; sourceTree = "<group>"; };
 		600000000000000000000076 /* ArrivalPromptTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ArrivalPromptTests.swift; sourceTree = "<group>"; };
+		600000000000000000000077 /* FirstVisitPrompt.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FirstVisitPrompt.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -334,6 +336,7 @@
 				600000000000000000000057 /* AuthManager.swift */,
 				600000000000000000000071 /* DateFormatters.swift */,
 				600000000000000000000073 /* LivePlaceSearch.swift */,
+				600000000000000000000077 /* FirstVisitPrompt.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -501,6 +504,7 @@
 				700000000000000000000071 /* DateFormatters.swift in Sources */,
 				700000000000000000000073 /* LivePlaceSearch.swift in Sources */,
 				700000000000000000000074 /* DiscoveredPlaceViews.swift in Sources */,
+				700000000000000000000077 /* FirstVisitPrompt.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -658,7 +662,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = CoffeeShopApp/CoffeeShopApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 8LP4NN2K65;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Cupmarks;
@@ -694,7 +698,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = CoffeeShopApp/CoffeeShopApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 8LP4NN2K65;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Cupmarks;
@@ -728,7 +732,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -751,7 +755,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (

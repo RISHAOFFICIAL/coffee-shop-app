@@ -9,7 +9,7 @@ import SwiftData
 /// in Discover with a Found Nearby badge, and only becomes a saved Shop
 /// when the user checks in or saves it to Want To Go. It never carries
 /// verified hours and is never presented as directory data.
-struct DiscoveredPlace: Identifiable, Hashable {
+struct DiscoveredPlace: Identifiable, Hashable, Codable {
     /// Stable within a session: normalized name plus rounded coordinates,
     /// so the same place found twice is one place.
     let id: String
@@ -162,9 +162,13 @@ enum LivePlaceSearch {
 
     /// Coffee places around a center point. The query asks Apple Maps for
     /// coffee points of interest; the category filter is the safety net.
+    /// Arrival checks pass `cafeCategoryOnly` so a first-visit prompt
+    /// only ever names a place Apple Maps categorizes as a cafe. The
+    /// wider name-signal filter stays a Discover browsing choice.
     static func searchNearby(
         center: CLLocationCoordinate2D,
-        radiusMeters: CLLocationDistance = 5000
+        radiusMeters: CLLocationDistance = 5000,
+        cafeCategoryOnly: Bool = false
     ) async throws -> [DiscoveredPlace] {
         let request = MKLocalSearch.Request()
         request.naturalLanguageQuery = "coffee"
@@ -176,9 +180,13 @@ enum LivePlaceSearch {
         )
         let response = try await MKLocalSearch(request: request).start()
         return response.mapItems.compactMap { item in
-            guard let place = place(from: item),
-                  isCoffeePlace(name: place.name, category: item.pointOfInterestCategory)
-            else { return nil }
+            guard let place = place(from: item) else { return nil }
+            if cafeCategoryOnly {
+                guard item.pointOfInterestCategory == .cafe else { return nil }
+            } else {
+                guard isCoffeePlace(name: place.name, category: item.pointOfInterestCategory)
+                else { return nil }
+            }
             return place
         }
     }
@@ -362,13 +370,31 @@ extension LivePlaceSearch {
 
 /// Saves a discovered place as a real Shop when the user checks in or
 /// saves it, reusing an existing matching shop so repeat check ins at
-/// the same discovered place never create duplicates.
+/// the same discovered place never create duplicates. A matching
+/// unpublished row (for example a Starbucks candidate kept out of the
+/// published directory) becomes this user's own discovered shop on
+/// their check in, so future visits use normal arrival monitoring.
+/// That promotion is local to this phone only: nothing is published
+/// to any shared or global directory.
 @MainActor
 enum DiscoveredShopStore {
     @discardableResult
     static func materialize(_ place: DiscoveredPlace, in context: ModelContext) -> Shop {
         let all = (try? context.fetch(FetchDescriptor<Shop>())) ?? []
         if let existing = all.first(where: { LivePlaceSearch.matches(place, shop: $0) }) {
+            if !existing.isPublished, !existing.isSample {
+                existing.isPublished = true
+                existing.isDiscovered = true
+                if existing.phoneNumber == nil {
+                    existing.phoneNumber = place.phoneNumber
+                }
+                if existing.websiteURL == nil {
+                    existing.websiteURL = place.websiteURL
+                }
+                existing.updatedAt = Date()
+                try? context.save()
+                NotificationCenter.default.post(name: .coffeeShopDataChanged, object: nil)
+            }
             return existing
         }
         let shop = place.makeShop()

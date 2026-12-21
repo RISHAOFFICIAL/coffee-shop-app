@@ -33,7 +33,7 @@ struct ContentView: View {
 
         var id: String {
             switch self {
-            case .prompt(let prompt): return "prompt-\(prompt.shopID.uuidString)"
+            case .prompt(let prompt): return "prompt-\(prompt.id.uuidString)"
             case .confirmation(let visit): return "confirmation-\(visit.id.uuidString)"
             case .memory(let visit): return "memory-\(visit.id.uuidString)"
             case .correction(let shop): return "correction-\(shop.id.uuidString)"
