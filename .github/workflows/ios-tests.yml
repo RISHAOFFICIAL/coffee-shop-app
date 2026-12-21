@@ -1,0 +1,64 @@
+name: iOS Tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode and simulators
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices available | grep -i iphone | head -20
+
+      - name: Pick an iPhone simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available | grep -E 'iPhone 17 Pro \(' | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          if [ -z "$UDID" ]; then
+            UDID=$(xcrun simctl list devices available | grep -E 'iPhone.*\(' | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          fi
+          echo "Simulator UDID: $UDID"
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+
+      - name: Run tests
+        run: |
+          xcodebuild test \
+            -project CoffeeShopApp/CoffeeShopApp.xcodeproj \
+            -scheme CoffeeShopApp \
+            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath DerivedData \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Build app for screenshot
+        run: |
+          xcodebuild build \
+            -project CoffeeShopApp/CoffeeShopApp.xcodeproj \
+            -scheme CoffeeShopApp \
+            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath DerivedData \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Capture Discover screenshot
+        run: |
+          UDID="${{ steps.sim.outputs.udid }}"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          APP=$(find DerivedData/Build/Products -name 'CoffeeShopApp.app' -path '*iphonesimulator*' | head -1)
+          echo "App: $APP"
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl launch "$UDID" com.lexissapphirestudio.coffeeshopapp -CupmarksScreenshotMode
+          sleep 8
+          xcrun simctl io "$UDID" screenshot discover-screenshot.png
+          ls -lh discover-screenshot.png
+
+      - name: Upload screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: discover-screenshot
+          path: discover-screenshot.png

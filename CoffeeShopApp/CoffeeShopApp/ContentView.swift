@@ -47,7 +47,12 @@ struct ContentView: View {
     @State private var sharedShop: SharedShopPayload?
 
     private var hasCompletedFirstLaunch: Bool {
-        settingsRows.first?.hasCompletedFirstLaunch ?? false
+        // Screenshot runs launch straight to Discover so the header and
+        // map can be captured without tapping through first launch.
+        if ProcessInfo.processInfo.arguments.contains("-CupmarksScreenshotMode") {
+            return true
+        }
+        return settingsRows.first?.hasCompletedFirstLaunch ?? false
     }
 
     private var activeSheet: CheckInSheet? {
