@@ -20,6 +20,50 @@ extension View {
     }
 }
 
+/// The branded Discover header (Risha feedback Dec 21, 2026): the app
+/// name and what it does, up front, so the map never reads as a generic
+/// maps screen. Espresso cup mark, Cupmarks wordmark, plain subtitle,
+/// and a small Discover chip to keep the tab context clear.
+struct CupmarksBrandHeaderView: View {
+    var body: some View {
+        HStack(spacing: 12) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 12)
+                    .fill(Color.appPrimary)
+                Image(systemName: "cup.and.saucer.fill")
+                    .font(.system(size: 22, weight: .semibold))
+                    .foregroundStyle(.appPrimaryText)
+            }
+            .frame(width: 48, height: 48)
+            .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Cupmarks")
+                    .font(.coffeeTitle)
+                    .foregroundStyle(.appText)
+                Text("Find coffee shops near you")
+                    .font(.coffeeSecondary.weight(.semibold))
+                    .foregroundStyle(.appTextSecondary)
+            }
+
+            Spacer(minLength: 8)
+
+            Text("Discover")
+                .font(.coffeeSecondary.weight(.bold))
+                .foregroundStyle(.appChipText)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(Color.appChipBackground, in: Capsule())
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassCard()
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Cupmarks. Find coffee shops near you. Discover.")
+        .accessibilityAddTraits(.isHeader)
+    }
+}
+
 /// The espresso primary button from the hi-fi spec: 17pt semibold white
 /// text on espresso, 14pt radius, minimum 44pt tap target.
 struct PrimaryButtonStyle: ButtonStyle {

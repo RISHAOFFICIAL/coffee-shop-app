@@ -104,8 +104,9 @@ struct DiscoverView: View {
                     .background(Color.appBackground)
                 }
             }
-            .navigationTitle("Discover")
+            .navigationTitle("Cupmarks")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: UUID.self) { shopID in
                 if let shop = shops.first(where: { $0.id == shopID }) {
                     ShopDetailView(shop: shop)
@@ -179,8 +180,11 @@ struct DiscoverView: View {
 
     @ViewBuilder
     private var directoryStateView: some View {
-        ZStack {
+        ZStack(alignment: .top) {
             Color.appBackground.ignoresSafeArea()
+            CupmarksBrandHeaderView()
+                .padding(.horizontal, CoffeeSpacing.screenMargin)
+                .padding(.top, 8)
             switch directoryStore.state {
             case .loading:
                 DirectoryLoadingSkeletonView()
@@ -357,14 +361,17 @@ struct DiscoverView: View {
 
     private var topControls: some View {
         VStack(spacing: 10) {
+            CupmarksBrandHeaderView()
+
             HStack(spacing: 10) {
                 HStack(spacing: 8) {
                     Image(systemName: "magnifyingglass")
                         .foregroundStyle(.appTextSecondary)
-                    TextField("Search shops or neighborhoods", text: $criteria.searchText)
+                    TextField("Search coffee shops", text: $criteria.searchText)
                         .font(.coffeeBody)
                         .foregroundStyle(.appText)
                         .autocorrectionDisabled()
+                        .accessibilityLabel("Search coffee shops by name or neighborhood")
                     if !criteria.searchText.isEmpty {
                         Button {
                             criteria.searchText = ""
