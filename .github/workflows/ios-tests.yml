@@ -26,6 +26,9 @@ jobs:
           echo "Simulator UDID: $UDID"
           echo "udid=$UDID" >> "$GITHUB_OUTPUT"
 
+      # Ad-hoc sign the simulator build so Keychain tests get an
+      # application identifier. CODE_SIGNING_ALLOWED=NO made SecItemAdd
+      # fail in CI while the same tests pass signed on a Mac.
       - name: Run tests
         run: |
           xcodebuild test \
@@ -33,18 +36,20 @@ jobs:
             -scheme CoffeeShopApp \
             -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
             -derivedDataPath DerivedData \
-            CODE_SIGNING_ALLOWED=NO
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="-" DEVELOPMENT_TEAM="" CODE_SIGNING_REQUIRED=NO
 
       - name: Build app for screenshot
+        if: always()
         run: |
           xcodebuild build \
             -project CoffeeShopApp/CoffeeShopApp.xcodeproj \
             -scheme CoffeeShopApp \
             -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
             -derivedDataPath DerivedData \
-            CODE_SIGNING_ALLOWED=NO
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="-" DEVELOPMENT_TEAM="" CODE_SIGNING_REQUIRED=NO
 
       - name: Capture Discover screenshot
+        if: always()
         run: |
           UDID="${{ steps.sim.outputs.udid }}"
           xcrun simctl boot "$UDID" || true
@@ -58,6 +63,7 @@ jobs:
           ls -lh discover-screenshot.png
 
       - name: Upload screenshot
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: discover-screenshot
